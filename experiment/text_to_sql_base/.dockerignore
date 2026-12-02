@@ -1,0 +1,9 @@
+**
+!requirements.txt
+!main.py
+!base_server/
+base_server/**
+!base_server/*.py
+!dataset/
+dataset/**
+!dataset/db_schema.json

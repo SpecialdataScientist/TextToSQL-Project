@@ -1,6 +1,7 @@
 """Request-scoped Streamable HTTP transport and searchable tool registry."""
 
 import asyncio
+from collections.abc import Sequence
 from contextlib import asynccontextmanager
 from datetime import timedelta
 import re
@@ -17,6 +18,14 @@ from .errors import AgentError, ToolInputError
 from .schemas import CallArguments, SearchArguments
 
 
+SORT_TOOL_NAME = "sort_rows"
+SQL_QUERY_TOOL_NAME = "execute_readonly_query"
+SCHEMA_TOOL_NAMES = frozenset({"search_tables", "describe_tables"})
+_SCOPED_QUERY_TOOLS = SCHEMA_TOOL_NAMES | {SQL_QUERY_TOOL_NAME}
+_TABLE_PREFIX = re.compile(r"^Tables: ([A-Z_0-9$, ]+)\n")
+_CALCULATION_TOOLS = {"calculate_numbers", "average_subject_enrollment_range"}
+_SUBJECT_ENROLLMENT_TOOL = "get_subject_enrollment_with_materials"
+_SUBJECT_ENROLLMENT_TABLES = {"TIP_SUBJECT_OFFERED", "TIP_DETAIL"}
 _COLUMN_TOOL_DESCRIPTION = re.compile(r"([A-Za-z_][A-Za-z0-9_$]*)\.([A-Za-z_][A-Za-z0-9_$]*) \(")
 
 
@@ -31,12 +40,32 @@ def _tool_table(tool: Tool) -> str | None:
     return None
 
 
+def _tool_in_scope(tool: Tool, selected_tables: set[str]) -> bool:
+    declared = _TABLE_PREFIX.match(tool.description or "")
+    if declared:
+        return set(declared[1].split(", ")) <= selected_tables
+    if tool.name == SORT_TOOL_NAME:
+        return True
+    if tool.name == _SUBJECT_ENROLLMENT_TOOL:
+        return _SUBJECT_ENROLLMENT_TABLES <= selected_tables
+    return _tool_table(tool) in selected_tables
+
+
+def is_business_query(name: str) -> bool:
+    return name.startswith("report_") or (name.startswith("get_") and name.endswith("_rows"))
+
+
 class McpGateway:
-    def __init__(self, session: ClientSession, tools: list[Tool], *, table_names: list[str] | None = None):
+    def __init__(self, session: ClientSession, tools: Sequence[Tool], *, table_names: list[str] | None = None):
         self.session = session
+        self.table_names = table_names
+        tools = [tool for tool in tools if tool.name not in _CALCULATION_TOOLS | _SCOPED_QUERY_TOOLS]
+        self.business_queries = any(is_business_query(tool.name) for tool in tools)
+        if self.business_queries:
+            tools = [tool for tool in tools if is_business_query(tool.name) and _TABLE_PREFIX.match(tool.description or "")]
         if table_names is not None:
             selected_tables = set(table_names)
-            tools = [tool for tool in tools if _tool_table(tool) in selected_tables]
+            tools = [tool for tool in tools if _tool_in_scope(tool, selected_tables)]
         self.tools = {tool.name: tool for tool in tools}
         if len(self.tools) != len(tools):
             raise AgentError("MCP 도구 목록에 중복된 이름이 있습니다.")
@@ -50,11 +79,15 @@ class McpGateway:
             raise AgentError("MCP 도구의 입력 스키마가 올바르지 않습니다.") from None
 
     def search(self, arguments: SearchArguments) -> dict:
-        tokens = set(re.findall(r"\w+", arguments.query.casefold()))
+        pattern = r"[^\W_]+" if self.business_queries else r"\w+"
+        tokens = set(re.findall(pattern, arguments.query.casefold()))
+        exact_name = arguments.query.strip().casefold()
         matches = []
         for tool in self.tools.values():
             haystack = f"{tool.name} {tool.description or ''}".casefold()
-            score = sum(token in haystack for token in tokens)
+            score = sum(2 if token in tool.name.casefold() else int(token in haystack) for token in tokens)
+            if exact_name == tool.name.casefold():
+                score += len(tokens) * 2 + 1
             if not tokens or score:
                 matches.append((score, tool))
         matches.sort(key=lambda item: (-item[0], item[1].name))
@@ -71,15 +104,18 @@ class McpGateway:
     async def call(self, arguments: CallArguments) -> tuple[dict, bool]:
         if arguments.name not in self.tools:
             raise ToolInputError("등록되지 않은 MCP 도구입니다. search_mcp_tools로 이름을 확인하세요.")
+        tool_arguments = arguments.arguments
+        if is_business_query(arguments.name):
+            tool_arguments = {**tool_arguments, "allowed_tables": self.table_names}
         try:
-            error = next(self.validators[arguments.name].iter_errors(arguments.arguments), None)
+            error = next(self.validators[arguments.name].iter_errors(tool_arguments), None)
         except Exception:
             raise AgentError("MCP 도구의 입력 스키마를 검증할 수 없습니다.") from None
         if error is not None:
             location = ".".join(str(part) for part in error.absolute_path) or "arguments"
             raise ToolInputError(f"MCP 인자가 입력 스키마에 맞지 않습니다 ({location}): {error.message}")
         try:
-            result = await self.session.call_tool(arguments.name, arguments.arguments)
+            result = await self.session.call_tool(arguments.name, tool_arguments)
         except asyncio.CancelledError:
             raise
         except Exception:

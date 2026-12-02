@@ -1,5 +1,7 @@
-"""Safe, bounded SELECT queries for a single registered column."""
+"""Read-only queries for registered columns and subject enrollment statistics."""
 
+from collections.abc import Sequence
+from contextlib import asynccontextmanager
 from datetime import date, datetime, time
 from decimal import Decimal
 import logging
@@ -43,6 +45,24 @@ class ColumnResult(BaseModel):
     has_more: bool
 
 
+class EnrollmentRangeResult(BaseModel):
+    rows: list[tuple[str, str | None]]
+
+
+class SubjectEnrollmentResult(BaseModel):
+    rows: list[tuple[str, str, ResultValue]]
+    returned_count: int
+    has_more: bool
+
+
+class ReadonlyQueryResult(BaseModel):
+    columns: list[str]
+    rows: list[list[ResultValue]]
+    returned_count: int
+    has_more: bool
+
+
+
 def build_query(
     settings: Settings, table: Table, column: Column, options: QueryOptions,
 ) -> tuple[sql.Composed, list[FilterValue]]:
@@ -74,6 +94,43 @@ def build_query(
     return query, params
 
 
+def build_subject_enrollment_query(settings: Settings) -> sql.Composed:
+    return sql.SQL("""
+        SELECT offered.{department} AS department_name,
+               offered.{subject} AS subject_id,
+               offered.{enrollment} AS enrolled_students
+        FROM {offered} AS offered
+        WHERE offered.{department} = ANY(%s)
+          AND EXISTS (
+              SELECT 1 FROM {detail} AS detail
+              WHERE detail.{subject} = offered.{subject}
+                AND detail.{status} IS NOT NULL AND detail.{status} <> %s
+          )
+    """).format(
+        offered=sql.Identifier(settings.schema, settings.identifier("TIP_SUBJECT_OFFERED")),
+        detail=sql.Identifier(settings.schema, settings.identifier("TIP_DETAIL")),
+        department=sql.Identifier(settings.identifier("OFFER_DEPT_NAME")),
+        subject=sql.Identifier(settings.identifier("SUBJECT_ID")),
+        enrollment=sql.Identifier(settings.identifier("NUM_ENROLLED_STUDENTS")),
+        status=sql.Identifier(settings.identifier("TIP_MATERIAL_STATUS_KEY")),
+    )
+
+
+def build_enrollment_range_query(settings: Settings) -> sql.Composed:
+    return sql.SQL("""
+        WITH subject_ranges AS (
+            SELECT department_name,
+                   MAX(enrolled_students)::numeric - MIN(enrolled_students)::numeric AS enrollment_range
+            FROM ({}) AS eligible_enrollments
+            GROUP BY department_name, subject_id
+        )
+        SELECT department_name, AVG(enrollment_range)
+        FROM subject_ranges
+        GROUP BY department_name
+        ORDER BY department_name
+    """).format(build_subject_enrollment_query(settings))
+
+
 def serialize_value(value: object) -> ResultValue:
     if value is None or isinstance(value, (str, bool, int)):
         return value
@@ -94,6 +151,133 @@ class Database:
         self, table: Table, column: Column, options: QueryOptions,
     ) -> ColumnResult:
         query, params = build_query(self.settings, table, column, options)
+        rows = await self._fetch_rows(query, params)
+        values = [serialize_value(row[0]) for row in rows[:options.limit]]
+        return ColumnResult(
+            table=table.name, column=column.name, values=values,
+            returned_count=len(values), limit=options.limit, offset=options.offset,
+            distinct=options.distinct, has_more=len(rows) > options.limit,
+        )
+
+    async def average_subject_enrollment_range(self, department_names: list[str]) -> EnrollmentRangeResult:
+        query = build_enrollment_range_query(self.settings)
+        rows = await self._fetch_rows(query, (department_names, "NM"))
+        return EnrollmentRangeResult(rows=[
+            (department, str(average) if average is not None else None)
+            for department, average in rows
+        ])
+
+    async def query_subject_enrollment(
+        self, department_names: list[str], *, limit: int, offset: int,
+    ) -> SubjectEnrollmentResult:
+        query = build_subject_enrollment_query(self.settings) + sql.SQL(
+            " ORDER BY department_name, subject_id, enrolled_students NULLS LAST LIMIT %s OFFSET %s"
+        )
+        rows = await self._fetch_rows(query, (department_names, "NM", limit + 1, offset))
+        page = [(department, subject, serialize_value(enrolled)) for department, subject, enrolled in rows[:limit]]
+        return SubjectEnrollmentResult(rows=page, returned_count=len(page), has_more=len(rows) > limit)
+
+    async def schema_details(self, table_names: list[str]) -> tuple[list[tuple], list[tuple]]:
+        async with self._read_cursor() as (_, cursor):
+            await cursor.execute(
+                """SELECT c.relname, a.attname, pg_catalog.format_type(a.atttypid, a.atttypmod), NOT a.attnotnull
+                   FROM pg_catalog.pg_class AS c
+                   JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+                   JOIN pg_catalog.pg_attribute AS a ON a.attrelid = c.oid
+                   WHERE n.nspname = %s AND c.relname = ANY(%s) AND c.relkind = 'r'
+                     AND a.attnum > 0 AND NOT a.attisdropped
+                     AND pg_catalog.has_column_privilege(c.oid, a.attnum, 'SELECT')
+                   ORDER BY c.relname, a.attnum""",
+                (self.settings.schema, table_names),
+            )
+            columns = await cursor.fetchall()
+            await cursor.execute(
+                """SELECT source.relname, target.relname,
+                          array_agg(sc.attname ORDER BY key.ordinal), array_agg(tc.attname ORDER BY key.ordinal)
+                   FROM pg_catalog.pg_constraint AS fk
+                   JOIN pg_catalog.pg_class AS source ON source.oid = fk.conrelid
+                   JOIN pg_catalog.pg_class AS target ON target.oid = fk.confrelid
+                   JOIN pg_catalog.pg_namespace AS n ON n.oid = source.relnamespace AND n.oid = target.relnamespace
+                   CROSS JOIN LATERAL unnest(fk.conkey, fk.confkey) WITH ORDINALITY AS key(source_num, target_num, ordinal)
+                   JOIN pg_catalog.pg_attribute AS sc ON sc.attrelid = source.oid AND sc.attnum = key.source_num
+                   JOIN pg_catalog.pg_attribute AS tc ON tc.attrelid = target.oid AND tc.attnum = key.target_num
+                   WHERE fk.contype = 'f' AND fk.convalidated AND n.nspname = %s
+                     AND source.relname = ANY(%s) AND target.relname = ANY(%s)
+                   GROUP BY fk.oid, source.relname, target.relname
+                   ORDER BY source.relname, target.relname, fk.oid""",
+                (self.settings.schema, table_names, table_names),
+            )
+            return columns, await cursor.fetchall()
+
+    async def execute_readonly_query(
+        self, statement: str, params: list[FilterValue], max_rows: int, tables: tuple[Table, ...],
+    ) -> ReadonlyQueryResult:
+        from .readonly_sql import InvalidSQL, validate_readonly_query
+
+        schema = self.settings.schema
+        if schema.startswith("pg_") or schema == "information_schema":
+            raise QueryError("SQL 조회에는 데이터 전용 DB_SCHEMA를 설정하세요.")
+        if any(isinstance(value, float) and not math.isfinite(value) for value in params):
+            raise QueryError("SQL 매개변수에 NaN 또는 무한대를 사용할 수 없습니다.")
+        allowed = {self.settings.identifier(table.name) for table in tables}
+        try:
+            query = validate_readonly_query(statement, schema, allowed, len(params))
+        except InvalidSQL as exc:
+            raise QueryError(str(exc)) from None
+
+        async with self._read_cursor() as (connection, cursor):
+            await cursor.execute("SET LOCAL search_path = pg_catalog")
+            await cursor.execute("SET LOCAL standard_conforming_strings = on")
+            await cursor.execute(
+                """SELECT NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls)
+                       AND NOT EXISTS (
+                         SELECT 1 FROM pg_catalog.pg_roles AS privileged
+                         WHERE privileged.rolname IN ('pg_read_all_data', 'pg_write_all_data', 'pg_read_server_files',
+                                                      'pg_write_server_files', 'pg_execute_server_program')
+                           AND pg_catalog.pg_has_role(privileged.oid, 'MEMBER')
+                       )
+                   FROM pg_catalog.pg_roles WHERE rolname = current_user""",
+            )
+            if await cursor.fetchone() != (True,):
+                raise QueryError("SQL 조회에는 전용 읽기 전용 DB_USER를 설정하세요.")
+            await cursor.execute(
+                """SELECT c.relname,
+                          pg_catalog.has_table_privilege(c.oid, 'SELECT')
+                          AND NOT pg_catalog.has_table_privilege(c.oid, 'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER')
+                          AND NOT pg_catalog.has_any_column_privilege(c.oid, 'INSERT,UPDATE')
+                          AND NOT pg_catalog.pg_has_role(c.relowner, 'MEMBER')
+                          AND NOT pg_catalog.has_schema_privilege(n.oid, 'CREATE')
+                   FROM pg_catalog.pg_class AS c
+                   JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+                   WHERE n.nspname = %s AND c.relname = ANY(%s) AND c.relkind = 'r' AND c.relpersistence = 'p'""",
+                (schema, list(query.tables)),
+            )
+            permissions = dict(await cursor.fetchall())
+            if not all(permissions.get(table) for table in query.tables):
+                raise QueryError("등록된 일반 테이블과 읽기 전용 DB_USER의 SELECT 권한을 확인하세요.")
+            async with psycopg.AsyncRawServerCursor(connection, "mcp_query_result") as result:
+                await result.execute(query.sql, params)
+                rows = await result.fetchmany(max_rows + 1)
+                columns = [column.name for column in result.description or ()]
+
+        page = [[serialize_value(value) for value in row] for row in rows[:max_rows]]
+        return ReadonlyQueryResult(columns=columns, rows=page, returned_count=len(page), has_more=len(rows) > max_rows)
+
+    async def _fetch_rows(self, query: sql.Composable, params: Sequence[object]) -> list[tuple]:
+        async with self._read_cursor() as (_, cursor):
+            await cursor.execute(query, params)
+            return await cursor.fetchall()
+
+    async def query_result(self, statement, params, store, *, raw=False):
+        async with self._read_cursor() as (connection, cursor):
+            await cursor.execute("SET LOCAL search_path = pg_catalog")
+            cursor_class = psycopg.AsyncRawServerCursor if raw else psycopg.AsyncServerCursor
+            async with cursor_class(connection, "mcp_query_rows") as result:
+                await result.execute(statement, params)
+                return await store.collect(result, serialize_value)
+
+    @asynccontextmanager
+    async def _read_cursor(self):
         try:
             connection_kwargs = self.settings.connection_kwargs()
         except ConfigurationError as exc:
@@ -106,8 +290,7 @@ class Database:
                         "SELECT set_config('statement_timeout', %s, true)",
                         (str(self.settings.statement_timeout_ms),),
                     )
-                    await cursor.execute(query, params)
-                    rows = await cursor.fetchall()
+                    yield connection, cursor
         except psycopg.Error as exc:
             # Driver messages can contain connection strings, SQL or filter values.
             logger.warning("DB query failed: type=%s sqlstate=%s", type(exc).__name__, exc.sqlstate)
@@ -124,9 +307,3 @@ class Database:
             else:
                 message = "DB 조회에 실패했습니다. 서버 로그의 오류 유형을 확인하세요."
             raise QueryError(message) from None
-        values = [serialize_value(row[0]) for row in rows[:options.limit]]
-        return ColumnResult(
-            table=table.name, column=column.name, values=values,
-            returned_count=len(values), limit=options.limit, offset=options.offset,
-            distinct=options.distinct, has_more=len(rows) > options.limit,
-        )

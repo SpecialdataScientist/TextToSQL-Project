@@ -1,6 +1,9 @@
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import (
+    BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr,
+    StringConstraints, field_validator,
+)
 
 
 Provider = Literal["local", "openai", "openrouter"]
@@ -53,9 +56,43 @@ class ToolTrace(BaseModel):
     is_error: bool = False
 
 
+AnswerCell = StrictStr | StrictInt | Annotated[StrictFloat, Field(allow_inf_nan=False)] | StrictBool | None
+AnswerRow = Annotated[list[AnswerCell], Field(min_length=1)]
+AnswerRows = list[AnswerRow]
+
+
+class ResultMetadata(BaseModel):
+    columns: list[str]
+    row_count: int = Field(ge=0)
+    download_url: str | None = None
+
+
+class FinalAnswer(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    answer: AnswerRows
+    message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)] | None = None
+
+    @field_validator("answer")
+    @classmethod
+    def matching_row_widths(cls, rows: AnswerRows) -> AnswerRows:
+        if rows and any(len(row) != len(rows[0]) for row in rows):
+            raise ValueError("all result rows must have the same number of columns")
+        return rows
+
+
+class BusinessQueryResult(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    columns: Annotated[list[str], Field(min_length=1)]
+    rows: AnswerRows
+    row_count: int = Field(ge=0)
+    result_id: Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{32}$")] | None = None
+
+
 class AnswerData(BaseModel):
-    answer: str | None = None
+    answer: AnswerRows | None = None
     tool_calls: list[ToolTrace] = Field(default_factory=list)
+    result: ResultMetadata | None = None
 
 
 class AgentResponse(BaseModel):

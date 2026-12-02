@@ -1,31 +1,12 @@
-# PostgreSQL 컬럼 조회 MCP 서버 사용 가이드
+# PostgreSQL 업무 조회 MCP 서버 사용 가이드
 
 이 문서는 서버의 설치·실행 방법, MCP 클라이언트 연결 방법, 도구 호출 및 응답 형식을 설명합니다. 명령은 Linux/bash에서 프로젝트 루트를 기준으로 실행합니다.
 
 ## 1. 서버가 하는 일
 
-`dataset/db_schema.json`에 정의된 **97개 테이블의 1,530개 컬럼**을 각각 MCP 도구로 제공합니다. 각 도구를 호출하면 PostgreSQL에서 해당 컬럼의 값을 조회합니다.
+DB 스키마의 97개 테이블에 행 조회 도구를 제공하고, 학과·과목·등록·시설 등 DW 업무 쿼리를 등록합니다. 에이전트는 도구와 업무 인자를 선택합니다. MCP 서버는 로컬과 컨테이너에서 모두 프로젝트 내부의 `dataset/db_schema.json`을 읽습니다.
 
-| 구성 | 역할 |
-| --- | --- |
-| `server.py` | Streamable HTTP MCP 서버 실행 진입점 |
-| `column_mcp/server.py` | 컬럼별 도구와 설명 등록, 입력 검증 |
-| `column_mcp/database.py` | 조건에 따른 PostgreSQL 조회와 결과 직렬화 |
-| `column_mcp/config.py` | `.env`와 프로세스 환경변수 로딩 |
-| `dataset/db_schema.json` | 테이블명, 컬럼 정의, 원본 테이블 설명 |
-| `dataset/column_descriptions.json` | 테이블·컬럼별 한국어 설명 |
-
-도구명은 `get_{소문자 테이블명}_{소문자 컬럼명}`입니다.
-
-예를 들어 `FCLT_ORG_DLC_KEY` 테이블의 `DLC_KEY` 컬럼에 해당하는 도구는 `get_fclt_org_dlc_key_dlc_key`입니다. 도구 설명에는 컬럼 의미, 원본 메타데이터 자료형, 조회 방법과 필터로 사용할 수 있는 컬럼 목록이 포함됩니다.
-
-호출 흐름은 다음과 같습니다.
-
-```text
-LLM 서버의 MCP 클라이언트 → HTTP /mcp → 도구 입력 검증 → PostgreSQL SELECT → 구조화된 JSON 응답
-```
-
-서버는 컬럼 하나씩 조회하며 같은 테이블의 다른 컬럼을 조회 조건으로 사용할 수 있습니다. 현재 지원하는 조건은 일치 비교와 NULL 조회입니다. 조인, 범위·부분 일치 조건, 사용자 지정 SQL 실행 기능은 제공하지 않습니다.
+업무 도구에는 조인과 계산이 정의되어 있습니다. `table_name`을 지정하면 도구가 참조하는 테이블이 모두 해당 범위에 있어야 합니다.
 
 ## 2. 설치
 
@@ -133,172 +114,53 @@ HTTP 서버를 먼저 실행한 뒤 Streamable HTTP와 `mcpServers` 형식을 �
 
 LLM 서버의 클라이언트는 이미 실행 중인 MCP 서버에 접속합니다. DB 연결은 도구 호출 시 수행하므로 접속정보가 없어도 초기화와 도구 목록 조회는 가능하고, 실제 데이터 조회에는 유효한 DB 설정이 필요합니다.
 
-## 5. 도구 호출 인자
+## 5. 도구 호출
 
-모든 컬럼 도구는 같은 인자를 사용하며, 인자를 모두 생략하면 기본 설정으로 조회합니다.
-
-| 인자 | 자료형 | 기본값 | 설명 |
-| --- | --- | --- | --- |
-| `filters` | 객체 또는 `null` | `null` | 같은 테이블의 컬럼과 일치시킬 값. 여러 조건은 AND로 결합 |
-| `limit` | 정수 | `100` | 반환할 값 개수, 1~1,000 |
-| `offset` | 정수 | `0` | 건너뛸 값 개수, 0 이상 |
-| `distinct` | 불리언 | `false` | `true`이면 대상 컬럼 값의 중복 제거 |
-
-`filters`의 값은 문자열·숫자·불리언·`null`을 받을 수 있으며 실제 DB 컬럼 자료형에 맞게 전달합니다. `null` 조건은 SQL `IS NULL`로 처리합니다. 날짜는 ISO 형식 문자열, 정밀한 숫자는 숫자 문자열로 지정할 수 있습니다. 필터에 NaN이나 무한대를 사용할 수는 없습니다.
-
-`limit`과 `offset`은 `"10"` 같은 문자열 대신 JSON 정수로, `distinct`는 `"true"` 같은 문자열 대신 JSON 불리언으로 전달합니다. 필터에는 해당 테이블에 등록된 컬럼만 사용할 수 있습니다.
-
-### 기본 조회
+예를 들어 시설 조직 키를 한 행으로 가져오려면 다음과 같이 호출합니다.
 
 ```json
 {
-  "name": "get_fclt_org_dlc_key_dlc_key",
-  "arguments": {}
-}
-```
-
-`DLC_KEY` 값을 기본 100개까지 조회합니다. 값은 오름차순, NULL은 마지막에 반환하며 중복과 NULL을 유지합니다.
-
-### 일치 조건 조회
-
-```json
-{
-  "name": "get_fclt_org_dlc_key_dlc_key",
+  "name": "get_fclt_org_dlc_key_rows",
   "arguments": {
-    "filters": {"FCLT_ORGANIZATION_KEY": "ORG001"},
-    "limit": 20
+    "columns": ["FCLT_ORGANIZATION_KEY", "DLC_KEY"],
+    "filters": [{"column": "FCLT_ORGANIZATION_KEY", "value": "ORG001"}],
+    "order_by": [{"column": "DLC_KEY", "direction": "asc"}],
+    "limit": 3
   }
 }
 ```
 
-조직 키가 `ORG001`인 행에서 `DLC_KEY` 값을 조회합니다. `ORG001`은 예시값이며 실제 DB의 값으로 변경합니다. 여러 조건을 지정하려면 같은 `filters` 객체에 컬럼을 추가합니다.
+필터·정렬 컬럼에는 메타데이터의 원본 대문자 이름을 씁니다. 업무 도구의 `criteria`는 각 도구의 입력 스키마에서 확인합니다.
 
-```json
-{
-  "name": "get_fclt_org_dlc_key_dlc_key",
-  "arguments": {
-    "filters": {"FCLT_ORGANIZATION_KEY": "ORG001", "DLC_KEY": "DLC001"}
-  }
-}
-```
+## 6. Python에서 초기화와 조회
 
-### NULL 조회
-
-```json
-{
-  "name": "get_fclt_org_dlc_key_fclt_organization_key",
-  "arguments": {
-    "filters": {"DLC_KEY": null},
-    "limit": 20
-  }
-}
-```
-
-`DLC_KEY`가 NULL인 행에서 조직 키를 조회합니다.
-
-### 중복 제거와 페이지 조회
-
-```json
-{
-  "name": "get_fclt_org_dlc_key_dlc_key",
-  "arguments": {
-    "distinct": true,
-    "limit": 20,
-    "offset": 20
-  }
-}
-```
-
-중복 제거한 `DLC_KEY` 값 중 앞의 20개를 건너뛰고 다음 20개까지 조회합니다. `distinct=true`일 때 NULL은 존재하면 최대 하나 포함합니다. 첫 페이지는 `offset=0`입니다.
-
-## 6. Python에서 초기화·목록 조회·도구 호출
-
-먼저 별도 터미널에서 `python3 server.py`로 서버를 실행합니다. 아래 명령 전체를 **가상환경이 활성화된 프로젝트 루트**에서 실행합니다. `requirements.txt`의 MCP SDK를 사용하며, 클라이언트는 HTTP URL에 연결합니다. 코드가 서버 프로세스를 시작하거나 종료하지 않습니다.
-
-```bash
-python3 - <<'PY'
+```python
 import asyncio
-import json
-import os
+
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 
 async def main():
-    url = os.environ.get("MCP_URL", "http://127.0.0.1:31068/mcp")
-    async with streamable_http_client(url) as (read, write, _):
+    async with streamable_http_client("http://127.0.0.1:31068/mcp") as (read, write, _):
         async with ClientSession(read, write) as session:
-            initialized = await session.initialize()
-            print("서버:", initialized.serverInfo.name)
-
-            listed = await session.list_tools()
-            print("도구 수:", len(listed.tools))
-
-            tool_name = "get_fclt_org_dlc_key_dlc_key"
-            tool = next(item for item in listed.tools if item.name == tool_name)
-            print("도구 설명:", tool.description)
-            print("입력 스키마:", json.dumps(tool.inputSchema, ensure_ascii=False, indent=2))
-
-            result = await session.call_tool(
-                name=tool_name,
-                arguments={"limit": 5, "offset": 0, "distinct": False},
-            )
-            if result.isError:
-                for block in result.content:
-                    if block.type == "text":
-                        print("도구 오류:", block.text)
-                return
-
-            print("조회 결과:")
-            print(json.dumps(result.structuredContent, ensure_ascii=False, indent=2))
+            await session.initialize()
+            page = await session.list_tools()
+            while page.nextCursor:
+                page = await session.list_tools(cursor=page.nextCursor)
+            result = await session.call_tool("get_fclt_org_dlc_key_rows", {
+                "columns": ["DLC_KEY"],
+                "limit": 3,
+            })
+            print(result.structuredContent if not result.isError else result.content)
 
 
 asyncio.run(main())
-PY
 ```
-
-성공 시 서버 이름, 도구 수, 선택한 도구의 설명·입력 스키마와 조회 결과가 출력됩니다. 접속정보가 없으면 목록 조회까지 성공하고 데이터 조회 단계에서 도구 오류가 출력됩니다. 다른 서버에 연결하려면 클라이언트 프로세스의 `MCP_URL` 환경변수를 해당 URL로 설정합니다. `MCP_URL`은 위 클라이언트 예제에서 읽는 값이며 서버 설정값은 아닙니다.
-
-필터를 적용하려면 `arguments`에 `"filters": {"FCLT_ORGANIZATION_KEY": "ORG001"}`을 추가합니다. Python 코드에서 JSON의 `true`, `false`, `null`에 해당하는 값은 `True`, `False`, `None`입니다.
 
 ## 7. 반환값 해석
 
-성공 응답의 데이터는 Python SDK에서 `result.structuredContent`로 확인합니다. 다음은 형식 설명을 위한 예시입니다. 실제 값은 DB 내용에 따라 달라집니다.
-
-```json
-{
-  "table": "FCLT_ORG_DLC_KEY",
-  "column": "DLC_KEY",
-  "values": ["DLC001", "DLC001"],
-  "returned_count": 2,
-  "limit": 2,
-  "offset": 0,
-  "distinct": false,
-  "has_more": true
-}
-```
-
-| 필드 | 의미 |
-| --- | --- |
-| `table` | 원본 메타데이터의 테이블명 |
-| `column` | 조회한 컬럼명 |
-| `values` | 조회한 컬럼 값 배열 |
-| `returned_count` | 이번 응답의 값 개수. 전체 행 수가 아님 |
-| `limit` / `offset` | 이번 호출에 적용한 페이지 설정 |
-| `distinct` | 중복 제거 적용 여부 |
-| `has_more` | 같은 조건으로 조회할 값이 뒤에 더 있는지 여부 |
-
-조회 결과가 없으면 `values=[]`, `returned_count=0`, `has_more=false`로 반환합니다. `has_more=true`이면 필터와 `distinct`를 유지한 채 `offset + returned_count`를 다음 호출의 offset으로 사용합니다. 값은 DB의 정렬 규칙에 따라 오름차순이며, 페이지 사이에 DB 내용이 변경되면 결과도 달라질 수 있습니다.
-
-| DB/Python 값 | 반환 형식 |
-| --- | --- |
-| 문자열·정수·유한한 실수·불리언 | 대응하는 JSON 자료형 |
-| PostgreSQL `numeric`/`decimal`이 반환한 `Decimal` | 정밀도를 보존하는 문자열 |
-| 날짜·시간 | ISO 8601 문자열 |
-| SQL NULL | JSON `null` |
-| 무한대·NaN 부동소수점 값 | 문자열 |
-
-오류가 발생하면 `result.isError`가 `true`이고 오류 설명은 `result.content`의 텍스트에 들어 있습니다. 이때 성공 응답의 `structuredContent`를 가정해 접근하지 않고 오류를 먼저 확인합니다.
+`structuredContent.columns`는 컬럼 순서, `rows`는 미리보기, `row_count`는 전체 행 수입니다. 미리보기가 전체보다 작으면 `result_id`로 MCP의 `GET /results/<result_id>`를 호출해 전체 NDJSON을 받습니다. 에이전트 경로에서는 `data.result.download_url`을 사용합니다.
 
 ## 8. 문제 해결
 
@@ -343,20 +205,22 @@ TEST_DATABASE_URL='postgresql://test_user:test_password@localhost:5432/test_db' 
 
 ## 10. Docker로 실행
 
-Docker가 설치되어 있고 Docker 엔진을 사용할 수 있는 환경에서 프로젝트 루트를 빌드 컨텍스트로 사용합니다. Docker를 사용하는 경우 호스트의 Python 가상환경은 필요하지 않습니다.
+아래 명령은 `experiment` 디렉터리에서 실행합니다. Docker 빌드 컨텍스트는 `text_to_sql_mcp` 디렉터리입니다.
 
 DB·MCP·Agent를 함께 실행하고 두 HTTP 서버의 컨테이너 내부 포트를 `80`으로 사용할 때는 11절을 따릅니다.
 
 ### 이미지 빌드
 
 ```bash
-docker build -t text-to-sql-mcp .
+docker build -t text-to-sql-mcp text_to_sql_mcp
 ```
 
-이미지는 참조 파일 `dockerfilke_ref`와 같은 `python:3.10-slim-bookworm`을 기반으로 구성합니다. 한국 시간대(`Asia/Seoul`), UTF-8 환경, `ca-certificates`, `libgomp1`, `tzdata`를 설정하고 Python 의존성을 설치합니다. 작업 디렉터리는 `/app/text_to_sql_mcp`입니다. 이미지의 HTTP 기본 바인딩은 `0.0.0.0:31068`이고 `EXPOSE 80`을 설정합니다.
+`text_to_sql_mcp` 디렉터리 안에서는 `docker build -t text-to-sql-mcp .`으로 빌드합니다.
 
-서버 코드와 두 메타데이터 JSON을 이미지에 포함합니다. DB 접속정보는 컨테이너를 실행할 때
-`--env-file .env`로 전달합니다. 소스 코드나 메타데이터를 수정하면 이미지를 다시 빌드합니다.
+이미지는 참조 파일 `dockerfilke_ref`와 같은 `python:3.10-slim-bookworm`을 기반으로 구성합니다. 한국 시간대(`Asia/Seoul`), UTF-8 환경, `ca-certificates`, `libgomp1`, `tzdata`를 설정하고 Python 의존성을 설치합니다. 작업 디렉터리는 `/app/text_to_sql_mcp`입니다. 이미지의 HTTP 기본 바인딩은 `0.0.0.0:80`입니다.
+
+서버 코드, 공통 DB 스키마, 컬럼 설명, 업무 조회 카탈로그를 이미지에 포함합니다. DB 접속정보는 컨테이너를 실행할 때
+`--env-file text_to_sql_mcp/.env`로 전달합니다. 소스 코드나 메타데이터를 수정하면 이미지를 다시 빌드합니다.
 
 ### 컨테이너 셸에서 HTTP 서버 시작
 
@@ -366,7 +230,7 @@ docker build -t text-to-sql-mcp .
 
 ```bash
 docker run --rm -it --name text_to_sql_mcp --network text-to-sql-network \
-  --env-file .env -p 127.0.0.1:31067:31068 text-to-sql-mcp
+  --env-file text_to_sql_mcp/.env -p 127.0.0.1:31067:80 text-to-sql-mcp
 ```
 
 컨테이너 셸에서 다음 명령을 실행합니다.
@@ -393,7 +257,7 @@ python3 server.py
 ### LLM 서버와 같은 Docker 네트워크에서 실행
 
 LLM 서버 컨테이너도 `text-to-sql-network`에 연결한 뒤 MCP 클라이언트 URL을
-**`http://text_to_sql_mcp:31068/mcp`**로 설정합니다. 이 주소는 예제의 `MCP_ALLOWED_HOSTS`에
+**`http://text_to_sql_mcp/mcp`**로 설정합니다. 이 주소는 예제의 `MCP_ALLOWED_HOSTS`에
 포함돼 있습니다. 컨테이너 사이에서만 접속할 경우 위의 `docker run`에서 `-p`를 생략할 수
 있습니다. 다른 컨테이너 이름이나 네트워크 별칭을 사용한다면 해당 주소를 `MCP_ALLOWED_HOSTS`에 추가합니다.
 
@@ -402,7 +266,7 @@ LLM 서버 컨테이너도 `text-to-sql-network`에 연결한 뒤 MCP 클라이�
   "mcpServers": {
     "postgres-columns": {
       "type": "http",
-      "url": "http://text_to_sql_mcp:31068/mcp"
+      "url": "http://text_to_sql_mcp/mcp"
     }
   }
 }
@@ -417,26 +281,26 @@ LLM 서버 컨테이너도 `text-to-sql-network`에 연결한 뒤 MCP 클라이�
 - 호스트 PC의 PostgreSQL: Docker Desktop에서는 `host.docker.internal`을 사용할 수 있습니다. Linux Docker Engine에서는 아래처럼 호스트 이름 매핑과 `DB_HOST`를 지정할 수 있습니다.
 
 ```bash
-docker run --rm -it --env-file .env \
-  -p 127.0.0.1:31068:31068 \
+docker run --rm -it --env-file text_to_sql_mcp/.env \
+  -p 127.0.0.1:31067:80 \
   --add-host host.docker.internal:host-gateway \
   -e DB_HOST=host.docker.internal \
   text-to-sql-mcp
 ```
 
 셸에 접속한 뒤 `python3 server.py`를 실행합니다. PostgreSQL은 컨테이너에서 접근할 수 있는
-인터페이스와 인증 설정을 사용해야 합니다. 호스트 포트 `31068`은 이 예시를 실행할 때 비어 있어야 합니다.
+인터페이스와 인증 설정을 사용해야 합니다. 호스트 포트 `31067`은 이 예시를 실행할 때 비어 있어야 합니다.
 
 ### 이미지에 포함된 메타데이터 확인
 
-Docker 환경에서는 다음 명령으로 DB 접속 없이 컬럼 도구 등록을 확인할 수 있습니다.
+Docker 환경에서는 다음 명령으로 DB 접속 없이 MCP 도구 등록을 확인할 수 있습니다.
 
 ```bash
 docker run --rm text-to-sql-mcp python -c \
   'import asyncio; from column_mcp.server import create_server; print(len(asyncio.run(create_server().list_tools())))'
 ```
 
-현재 메타데이터 기준 예상 출력은 `1530`입니다. 이 확인은 모듈 로딩과 도구 등록을 검증하며 실제 PostgreSQL 연결은 수행하지 않습니다.
+현재 예상 출력은 테이블 행 조회 97개, 업무 조회 312개, 정렬 1개를 합한 `410`입니다.
 
 ## 11. DB·MCP·Agent 통합 실행
 
@@ -494,14 +358,14 @@ seed-db verify
 `MCP_ALLOWED_HOSTS`의 기존 쉼표 구분 목록에 **`text_to_sql_mcp`**를 추가합니다. Agent가
 `http://text_to_sql_mcp/mcp`로 접속할 때 HTTP `Host` 헤더가 `text_to_sql_mcp`로 전달되기 때문입니다.
 
-호스트의 `text_to_sql_mcp` 폴더에서 이미지를 빌드한 뒤 컨테이너를 생성합니다. `--env-file .env`가
+호스트의 실험 루트에서 이미지를 빌드한 뒤 컨테이너를 생성합니다. `--env-file text_to_sql_mcp/.env`가
 호스트의 DB 접속 설정을 컨테이너에 전달하고 `-it`가 Bash 셸을 엽니다.
 
 ```bash
-docker build --tag text-to-sql-mcp .
+docker build --tag text-to-sql-mcp text_to_sql_mcp
 docker run --shm-size="128G" --memory="256G" --cpus=16 \
   -p 31067:80 --network text-to-sql-network --name text_to_sql_mcp \
-  --env-file .env -it text-to-sql-mcp
+  --env-file text_to_sql_mcp/.env -it text-to-sql-mcp
 ```
 
 MCP 컨테이너 셸에서 내부 포트 `80`으로 서버를 시작합니다. 호스트의 `31067`이 이 포트에 연결됩니다.

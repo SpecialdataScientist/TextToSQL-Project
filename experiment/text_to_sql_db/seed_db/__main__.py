@@ -6,15 +6,18 @@ import psycopg
 
 from .config import Settings
 from .database import seed_database, verify_database
+from .dw_database import restore_dw
 from .schema import SeedError, load_catalog
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="원본 스키마에 기반한 PostgreSQL 가상 데이터 초기화·검증")
+    parser = argparse.ArgumentParser(description="PostgreSQL 데이터 초기화·검증")
     commands = parser.add_subparsers(dest="command", required=True)
     seed = commands.add_parser("seed", help="빈 DB를 초기화하거나 기존 데이터 검증 후 건너뛰기")
     seed.add_argument("--reset", action="store_true", help="대상 테이블의 데이터를 비우고 재생성")
     commands.add_parser("verify", help="스키마, 행 수, 가상 데이터, 주요 조인 키 검증")
+    commands.add_parser("import-dw", help="dw.sql을 적재하거나 기존 적재 결과를 검증")
+    commands.add_parser("verify-dw", help="dw.sql 적재 기록, 컬럼, 행 수와 인덱스 검증")
     args = parser.parse_args(argv)
     try:
         settings = Settings.from_env()
@@ -22,8 +25,10 @@ def main(argv: list[str] | None = None) -> int:
         with psycopg.connect(**settings.connection_kwargs(), autocommit=True) as connection:
             if args.command == "seed":
                 result = seed_database(connection, tables, settings, reset=args.reset)
-            else:
+            elif args.command == "verify":
                 result = verify_database(connection, tables, settings)
+            else:
+                result = restore_dw(connection, tables, settings, verify_only=args.command == "verify-dw")
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except SeedError as exc:

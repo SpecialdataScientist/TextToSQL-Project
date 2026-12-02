@@ -13,8 +13,9 @@ RUN apt-get update \
 
 COPY seed_db /opt/text-to-sql-db/seed_db
 COPY dataset/db_schema.json /opt/text-to-sql-db/dataset/db_schema.json
+COPY --chmod=0444 dw_db/dw.sql /opt/text-to-sql-db/dw_db/dw.sql
 COPY docker/seed-db /usr/local/bin/seed-db
 COPY docker/10-seed.sh /docker-entrypoint-initdb.d/10-seed.sh
-RUN chmod 0755 /usr/local/bin/seed-db /docker-entrypoint-initdb.d/10-seed.sh
+RUN chmod 0755 /opt/text-to-sql-db/dw_db /usr/local/bin/seed-db /docker-entrypoint-initdb.d/10-seed.sh
 
 EXPOSE 80

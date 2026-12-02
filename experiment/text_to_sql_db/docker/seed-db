@@ -11,6 +11,7 @@ export PYTHONPATH="/opt/text-to-sql-db${PYTHONPATH:+:$PYTHONPATH}"
 
 python -m seed_db "$@"
 
-if [ "${1:-}" = seed ]; then
-    rm -f "$PGDATA/.text_to_sql_seed_pending"
-fi
+case "${1:-}" in
+    import-dw) touch "$PGDATA/.text_to_sql_dw_ready" ;;
+    seed) rm -f "$PGDATA/.text_to_sql_seed_pending" ;;
+esac

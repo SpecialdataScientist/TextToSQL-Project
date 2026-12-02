@@ -89,9 +89,12 @@ MCP의 설정과 실제 DB 계정이 일치해야 합니다. 에이전트는 DB�
 `provider`는 `local`(기본), `openai`, `openrouter` 중 하나입니다. 모델은 환경변수로 선택합니다.
 `history`는 오래된 순서의 `{"role":"user"|"assistant","content":"..."}` 배열이며 최근
 메시지 3개만 전달합니다. 현재 `query`는 별도로 추가합니다. 이력은 서버에 저장하지 않습니다.
-`table_name`은 조회할 테이블명의 배열입니다. MCP 카탈로그의 테이블명과 대소문자까지 일치하는 도구만
-검색하고 호출합니다. 필드를 생략하면 전체 도구를 사용할 수 있습니다. 빈 배열을 보내거나 일치하는
-테이블이 없으면 검색 결과는 비어 있으며 호출 가능한 도구도 없습니다.
+`table_name`은 조회할 테이블명의 배열입니다. 조회 도구를 검색하고 호출하려면 해당 도구가 쓰는 테이블명이
+대소문자까지 일치해야 합니다. 필드를 생략하면 전체 조회 도구를 사용할 수 있습니다. 빈 배열은 조회 대상이
+없음을 뜻합니다. 결과 행을 정렬하는 `sort_rows`는 테이블 지정과 관계없이 사용할 수 있습니다.
+
+일반 요청과 평가 스크립트는 요청의 `table_name` 범위에서 도구를 호출합니다.
+`AGENT_MAX_TOOL_CALLS`만큼 호출한 뒤 추가 호출을 요청하면 함수 호출 한도 오류를 반환합니다.
 
 ```bash
 curl -sS http://127.0.0.1:31067/agent/chat \
@@ -112,15 +115,15 @@ curl -sS http://127.0.0.1:31067/agent/chat \
   "status": "success",
   "msg": "success",
   "data": {
-    "answer": "조회한 DLC 키는 DLC001입니다. 전체 데이터 중 일부입니다.",
+    "answer": [["DLC001"]],
     "tool_calls": [{
       "id": "call_example",
       "function_name": "call_mcp_tool",
-      "mcp_tool_name": "get_fclt_org_dlc_key_dlc_key",
-      "arguments": {"name":"get_fclt_org_dlc_key_dlc_key","arguments":{"limit":1}},
+      "mcp_tool_name": "get_fclt_org_dlc_key_rows",
+      "arguments": {"name":"get_fclt_org_dlc_key_rows","arguments":{"columns":["DLC_KEY"],"limit":1}},
       "result": {
         "content": [{"type":"text","text":"..."}],
-        "structuredContent": {"table":"FCLT_ORG_DLC_KEY","column":"DLC_KEY","values":["DLC001"],"returned_count":1,"limit":1,"offset":0,"distinct":false,"has_more":true},
+        "structuredContent": {"columns":["dlc_key"],"rows":[["DLC001"]],"row_count":1,"result_id":null},
         "isError": false
       },
       "is_error": false
@@ -131,6 +134,10 @@ curl -sS http://127.0.0.1:31067/agent/chat \
 }
 ```
 
+`data.answer`의 내부 배열은 각각 결과 한 행입니다. 열은 질문에서 요구한 순서대로 반환하고
+문자열·숫자·불리언·`null` 타입을 유지합니다. 정상 조회 결과가 0건이면 `data.answer`는 `[]`, `msg`는 `"조회 결과가 0건입니다."`입니다. 조회 실패나 기능 제한으로 결과를 확정할 수 없으면
+`data.answer`는 `[]`이고 `msg`에 이유가 표시됩니다.
+
 호출 내역에는 검색도 포함됩니다. `result`는 MCP의 `content`, `structuredContent`, `isError`를
 보존하며 복구 가능한 함수 인자 오류에는 `{"error":"..."}`가 들어갑니다. 모델 토큰 사용량은
 모든 완료된 LLM 호출의 합입니다. 공급자가 사용량을 생략하면 해당 호출은 0으로 집계합니다.
@@ -138,7 +145,7 @@ curl -sS http://127.0.0.1:31067/agent/chat \
 
 | HTTP 상태 | 의미 |
 | --- | --- |
-| `200` | 최종 답변 생성 완료. 조회 실패나 기능 한계를 설명하는 답변일 수도 있으므로 호출 내역도 확인 |
+| `200` | 최종 답변 생성 완료. 조회를 확정할 수 없으면 `msg`에 이유 표시 |
 | `422` | 잘못된 요청 형식·공급자·빈 질문 |
 | `500` | 선택한 공급자의 필수 설정 누락 또는 잘못된 설정 |
 | `502` | LLM/MCP 연결·응답 오류, 도구 호출 미지원 또는 반복 횟수 한도 초과 |
@@ -149,32 +156,38 @@ curl -sS http://127.0.0.1:31067/agent/chat \
 
 ## 도구 처리와 데이터 범위
 
-매 요청마다 독립 MCP 세션을 열어 전체 도구 목록(페이지 포함)을 읽습니다. 1,530개 도구 전체를
-LLM 함수 목록에 넣는 대신 `search_mcp_tools`와 `call_mcp_tool` 두 함수로 연결합니다.
+매 요청마다 독립 MCP 세션을 열어 도구 목록의 모든 페이지를 읽습니다. LLM은 `search_mcp_tools`로
+조회 도구를 검색하고 `call_mcp_tool`로 호출합니다.
 검색은 이름·설명의 대소문자를 무시하는 토큰 OR 부분 일치이며 일치 토큰 수 내림차순,
 도구명 오름차순입니다. 빈 검색어는 목록 탐색입니다. 기본 10개, 최대 50개를 반환합니다.
 인자는 MCP의 입력 JSON Schema로 검증하고 등록된 도구만 호출합니다. 오류는 LLM에 반환해
 정정할 수 있게 하며 호출 횟수 제한은 검색·실패 호출에도 적용합니다.
 
-MCP의 현재 기능은 단일 컬럼 조회, 같은 테이블의 일치 필터, 중복 제거, 페이지 조회입니다.
-`has_more`는 그대로 전달하며 자동 전체 조회는 하지 않습니다. 서로 다른 컬럼은 독립 정렬되므로
-같은 배열 인덱스를 같은 DB 행으로 연결할 수 없습니다. 임의 SQL·JOIN 실행이나 범용 집계는
-지원하지 않습니다. 프롬프트는 조회 근거와 부분 결과를 명시하도록 지시하지만 최종 자연어 답변은
-모델 출력이므로 원본 호출 내역과 함께 확인할 수 있습니다. 네이티브 도구 호출을 지원하는 LLM이
-필요하며, 도구 미지원 모델을 위한 JSON 텍스트 파싱 대체 경로는 제공하지 않습니다.
+LLM은 97개 테이블의 행 조회 또는 `report_*` 업무 도구를 검색하고, 스키마에 맞는 업무 인자를 전달합니다. 에이전트는 모든 참조 테이블에 `table_name` 범위를 적용하고 성공한 도구 결과를 최종 응답으로 사용합니다.
+
+`data.answer`와 다운로드 결과에는 같은 행의 첫 등장만 남깁니다. `data.result`에는 컬럼명,
+고유 행 수, 선택적 `download_url`이 들어갑니다. 다운로드가 있는 경우 `data.answer`는 미리보기이며
+`GET /agent/results/{result_id}`가 전체 NDJSON을 스트리밍합니다. DB 접속 설정은
+[MCP README](../text_to_sql_mcp/README.md#메타데이터와-실행-설정)를 참고하세요.
+
+```bash
+DATASET=full TABLE_SCOPE_FILE=../text_to_sql_mcp/tests/report_cases.json CHECK_RESULTS=1 bash tests/scripts/gen_sql.sh
+```
+
+위 명령은 `text_to_sql_agent` 디렉터리에서 실행합니다. 전체 평가에서는 검증한 필수 테이블 범위를 명시하고, 미리보기 대신 전체 결과를 내려받아 비교합니다. `PROVIDER`를 지정해 실행할 모델 공급자를 선택할 수 있습니다.
 
 ## Docker
 
-컨테이너를 시작하면 Bash 셸이 열립니다. 아래 예시는 호스트와 컨테이너의 `31067`을 연결하고
+컨테이너를 시작하면 Bash 셸이 열립니다. 아래 예시는 호스트의 `31068`을 컨테이너의 `80`에 연결하고
 `text-to-sql-network`에 연결된 MCP 서버를 사용합니다.
 
 ```bash
 docker build -t text-to-sql-agent .
 docker run --rm -it --env-file .env \
-  -e AGENT_HOST=0.0.0.0 \
-  -e MCP_URL=http://text_to_sql_mcp:31068/mcp \
+  -e AGENT_HOST=0.0.0.0 -e AGENT_PORT=80 \
+  -e MCP_URL=http://text_to_sql_mcp/mcp \
   --network text-to-sql-network \
-  -p 127.0.0.1:31067:31067 text-to-sql-agent
+  -p 127.0.0.1:31068:80 text-to-sql-agent
 ```
 
 컨테이너 셸에서 Agent 서버를 시작합니다.

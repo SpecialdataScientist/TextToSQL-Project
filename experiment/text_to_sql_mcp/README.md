@@ -1,6 +1,6 @@
-# PostgreSQL 컬럼 조회 MCP 서버
+# PostgreSQL 조회 MCP 서버
 
-`dataset/db_schema.json`에 정의된 **97개 테이블의 1,530개 컬럼**을 각각 MCP 도구로 제공합니다. LLM 서버의 MCP 클라이언트는 **Streamable HTTP**로 연결하며, 각 도구는 실제 PostgreSQL에서 해당 컬럼 데이터를 조회합니다.
+DB 스키마에 등록된 97개 테이블의 행 조회와 DW 업무 조회를 Streamable HTTP로 제공합니다. LLM은 도구와 업무 인자를 선택합니다. 조인, 집계, 정렬은 서버에 등록된 쿼리가 처리합니다.
 
 ## 설치와 실행
 
@@ -53,7 +53,7 @@ python3 server.py
 }
 ```
 
-Python에서는 `mcp.client.streamable_http.streamable_http_client()`와 `ClientSession`을 사용합니다. 초기화·도구 목록·호출의 전체 예제는 [run_guide.md](run_guide.md)의 6절에 있습니다. SDK가 MCP 세션과 프로토콜 헤더를 관리합니다.
+Python에서는 `mcp.client.streamable_http.streamable_http_client()`와 `ClientSession`을 사용합니다. 초기화·도구 목록·호출의 전체 예제는 [run_guide.md](../run_guide.md)의 6절에 있습니다. SDK가 MCP 세션과 프로토콜 헤더를 관리합니다.
 
 HTTP 설정은 `MCP_HOST`, `MCP_PORT`, `MCP_ALLOWED_HOSTS`, `MCP_ALLOWED_ORIGINS`로 관리합니다. 기본 허용 Host는 localhost·loopback과 Docker 이름 `mcp-server`이며, Origin은 HTTP localhost·loopback입니다. 각 포트 변형을 허용하고, Origin이 없는 서버 간 요청도 받습니다. 다른 내부 주소로 접속하면 `.env.example`의 허용 목록에 해당 Host를 추가합니다. 바인딩 주소를 변경해도 허용 목록은 자동 변경되지 않습니다.
 
@@ -61,8 +61,8 @@ HTTP 설정은 `MCP_HOST`, `MCP_PORT`, `MCP_ALLOWED_HOSTS`, `MCP_ALLOWED_ORIGINS
 
 ## Docker 실행
 
-컨테이너를 시작하면 Bash 셸이 열립니다. 아래 예시는 DB와 같은 `text-to-sql-network`에
-연결합니다. `.env.example`을 `.env`로 복사하면 DB 접속 주소로 `text_to_sql_db:5432`를 사용합니다.
+`text_to_sql_mcp` 디렉터리에서 아래 명령을 실행합니다. 빌드 컨텍스트는 `text_to_sql_mcp`이며, 이미지는 스키마를 `/app/text_to_sql_mcp/dataset/db_schema.json`에 저장합니다.
+컨테이너를 실행하면 Bash 셸이 열립니다. `.env.example`을 `.env`로 복사하면 DB 접속 주소로 `text_to_sql_db:5432`를 사용합니다.
 
 ```bash
 docker build -t text-to-sql-mcp .
@@ -70,73 +70,46 @@ docker run --rm -it --name text_to_sql_mcp --network text-to-sql-network \
   --env-file .env text-to-sql-mcp
 ```
 
+`experiment` 디렉터리에서는 `docker build -t text-to-sql-mcp text_to_sql_mcp`로 빌드합니다.
+
 컨테이너 셸에서 MCP 서버를 시작합니다.
 
 ```bash
 python3 server.py
 ```
 
-같은 Docker 네트워크의 클라이언트는 `http://text_to_sql_mcp:31068/mcp`로 접속합니다.
-호스트에서 직접 접속하려면 `-p 127.0.0.1:31067:31068`을 추가하고
-`http://127.0.0.1:31067/mcp`를 사용합니다. 자세한 실행·DB 연결 방법은 [run_guide.md](run_guide.md)의 10절을 참고하세요.
+같은 Docker 네트워크의 클라이언트는 `http://text_to_sql_mcp/mcp`로 접속합니다.
+호스트에서 직접 접속하려면 `-p 127.0.0.1:31067:80`을 추가하고
+`http://127.0.0.1:31067/mcp`를 사용합니다. 자세한 실행·DB 연결 방법은 [run_guide.md](../run_guide.md)의 10절을 참고하세요.
 
 ## 도구 호출
 
-도구명은 `get_{소문자 테이블명}_{소문자 컬럼명}`입니다. 예를 들어 `FCLT_ORG_DLC_KEY.DLC_KEY`를 조회하는 도구는 `get_fclt_org_dlc_key_dlc_key`입니다.
-
-모든 도구의 인자는 같습니다.
-
-| 인자 | 기본값 | 설명 |
-| --- | --- | --- |
-| `filters` | `null` | 같은 테이블의 컬럼명과 일치시킬 값. 여러 조건은 AND로 결합 |
-| `limit` | `100` | 반환할 값 개수, 1~1,000의 정수 |
-| `offset` | `0` | 건너뛸 값 개수, 0 이상의 정수 |
-| `distinct` | `false` | `true`이면 중복값 제거 |
-
-조회할 테이블·컬럼은 도구에 고정되어 있습니다. `filters`의 키는 메타데이터에 있는 **원본 대문자 컬럼명**을 사용하며, 사용 가능한 키는 각 도구 설명에 나옵니다. 필터 값은 문자열·숫자·불리언·`null`을 받으며 DB 컬럼 자료형에 맞는 값을 전달합니다. `null`은 SQL `IS NULL`로 조회합니다. 숫자나 날짜 컬럼의 필터에는 정밀한 숫자 문자열 또는 ISO 날짜 문자열도 사용할 수 있습니다.
+- `get_<테이블명>_rows`는 `columns`, `filters`, `order_by`, `limit`(기본 100), `offset`을 받습니다. 컬럼은 카탈로그의 원본 대문자명을 사용합니다.
+- `report_*`는 각 도구 스키마에 정의된 `criteria`를 받습니다. 학과·기간·상태·임계값은 값으로 전달하고, 관계와 계산 방식은 서버의 업무 도구에 정의합니다.
+- 에이전트가 `table_name`을 `allowed_tables`에 적용합니다. 업무 도구의 모든 조인 테이블이 범위에 있어야 합니다.
 
 ```json
 {
-  "name": "get_fclt_org_dlc_key_dlc_key",
+  "name": "get_fclt_org_dlc_key_rows",
   "arguments": {
-    "filters": {"FCLT_ORGANIZATION_KEY": "ORG001"},
-    "limit": 2,
-    "offset": 0,
-    "distinct": false
+    "columns": ["FCLT_ORGANIZATION_KEY", "DLC_KEY"],
+    "filters": [{"column": "FCLT_ORGANIZATION_KEY", "value": "ORG001"}],
+    "order_by": [{"column": "DLC_KEY", "direction": "asc"}],
+    "limit": 10
   }
 }
 ```
 
-반환 예시 (`structuredContent`):
+필터는 AND로 결합합니다. `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `like`, `ilike`는 단일 값을, `in`은 배열을 받습니다. `is_null`과 `not_null`은 컬럼명으로 검사합니다. 정렬 서비스에서 NULL은 마지막에 둡니다.
 
-```json
-{
-  "table": "FCLT_ORG_DLC_KEY",
-  "column": "DLC_KEY",
-  "values": ["DLC001", "DLC001"],
-  "returned_count": 2,
-  "limit": 2,
-  "offset": 0,
-  "distinct": false,
-  "has_more": true
-}
-```
+도구 결과의 `structuredContent`는 `columns`, `rows`, `row_count`, `result_id`를 반환합니다. `rows`는 최대 200행과 128 KiB의 미리보기입니다. 초과 시 `result_id`를 사용해 HTTP `GET /results/<result_id>`에서 전체 NDJSON을 스트리밍합니다. 파일은 완료된 읽기 전용 조회로부터 생성되고 1시간 동안 사용할 수 있습니다. 0행은 `rows: []`, `row_count: 0`입니다. PostgreSQL `numeric`은 10진수 문자열, 날짜와 시간은 ISO 8601 문자열로 반환합니다.
 
-값은 대상 컬럼의 DB 정렬 규칙에 따라 오름차순으로 반환하고 NULL은 마지막에 둡니다. 기본적으로 중복과 NULL을 유지하며, `distinct=true`일 때 NULL은 최대 하나를 포함합니다. 다음 페이지는 `offset + returned_count`로 조회합니다. 페이지 사이에 DB 데이터가 변경되면 조회 결과도 달라질 수 있습니다.
+## 메타데이터와 실행 설정
 
-날짜·시간은 ISO 8601 문자열, PostgreSQL `numeric`/`decimal`의 `Decimal` 값은 정밀도를 보존하는 문자열, SQL NULL은 JSON `null`로 반환합니다. 다른 기본 숫자와 문자열은 원래 JSON 자료형을 유지합니다. 무한대·NaN 부동소수점 값은 문자열로 반환합니다.
-
-## 메타데이터와 식별자
-
-- `dataset/db_schema.json`: 테이블명, DDL 형태의 컬럼 정의, 원본 테이블 설명입니다.
-- `dataset/column_descriptions.json`: `{테이블명: {컬럼명: 한국어 설명}}` 형태의 컬럼별 설명입니다. 원본 description의 테이블 맥락과 컬럼명을 근거로 작성했으며 불명확한 약어는 그대로 유지합니다.
-- 실행 시 두 파일의 테이블·컬럼 목록과 설명 누락, 중복, 도구명 충돌을 검증합니다. 메타데이터를 변경하면 컬럼 설명도 함께 수정하고 서버를 재시작합니다.
-
-원본 DDL의 `VARCHAR2`, `NUMBER`, `CHAR`, `DATE`는 메타데이터 자료형입니다. 서버는 DDL을 실행하거나 테이블을 생성하지 않습니다. 정의된 테이블과 컬럼은 실제 PostgreSQL에 이미 존재해야 합니다.
-
-`DB_IDENTIFIER_CASE=lower`는 원본의 대문자 테이블·컬럼명을 PostgreSQL의 일반적인 소문자 식별자로 바꿔 조회합니다. 실제 DB가 `"FCLT_ORG_DLC_KEY"`, `"DLC_KEY"`처럼 **인용된 대문자 이름**으로 생성되었다면 `preserve`로 설정합니다. `DB_SCHEMA`는 설정한 철자 그대로 사용합니다. 서로 다른 대소문자가 섞인 식별자는 현재 메타데이터 이름에 맞춰야 합니다.
-
-등록된 컬럼만 조회·필터할 수 있으며, 식별자는 psycopg의 `Identifier`, 필터 값은 바인딩 매개변수로 처리합니다. 각 호출은 별도의 비동기 연결과 읽기 전용 트랜잭션을 사용합니다. 쿼리에는 기본 30초 제한을 적용하고 호출 종료 시 연결을 닫습니다. 연결 오류, 권한 오류, 메타데이터 불일치, 잘못된 필터, 시간 초과는 MCP 도구 오류(`isError=true`)로 반환합니다. 원시 DB 오류나 비밀번호를 로그·응답에 포함하지 않습니다.
+- 로컬과 컨테이너에서 모두 MCP 프로젝트 내부의 `dataset/db_schema.json`을 읽습니다. `dataset/column_descriptions.json`은 컬럼 설명을 제공합니다.
+- `dataset/reports.json`에는 312개 인자화된 업무 조회 패턴과 공유 조인·계산 조각이 있습니다. 평가 문항 ID와 도구 인자 매핑은 `tests/report_cases.json`에 있습니다.
+- `DB_USER`에는 대상 스키마의 USAGE와 조회 대상 테이블의 SELECT 권한을 가진 계정을 사용합니다. 서버는 읽기 전용 트랜잭션과 `DB_STATEMENT_TIMEOUT_MS`를 사용합니다. 원시 DB 오류는 로그나 응답에 포함하지 않습니다.
+- 행 조회는 `DB_IDENTIFIER_CASE` 설정을 따릅니다. 업무 도구는 DW 덤프를 적재한 소문자 PostgreSQL 스키마의 컬럼명을 사용합니다.
 
 ## 테스트
 
@@ -145,13 +118,12 @@ python3 -m pip install -r requirements-dev.txt
 python3 -m pytest -q
 ```
 
-스키마 파싱·설명 완전성, 1,530개 도구 등록, 입력 검증, 안전한 SQL 생성, 읽기 전용 연결과 오류 처리, JSON 직렬화 및 실제 HTTP 초기화·도구 목록·호출을 검증합니다. 독립적인 클라이언트 세션과 Host·Origin 허용·차단도 확인합니다. 기본 테스트의 DB 응답은 대체 객체를 사용합니다.
+기본 테스트는 카탈로그, 테이블 범위, 인자 바인딩, 조회 결과·파일과 MCP HTTP를 확인합니다. 실제 PostgreSQL 통합 테스트는 `TEST_DATABASE_URL`에 별도의 테스트 DB를 지정해 실행합니다.
 
-실제 PostgreSQL 테스트는 `TEST_DATABASE_URL`을 명시적으로 설정했을 때만 실행합니다. **테스트 전용 DB**를 지정하세요. 테스트는 고유한 임시 스키마에 테이블과 데이터를 생성한 뒤 해당 스키마를 삭제합니다. 기본 `.env` 접속정보를 테스트 DB로 자동 사용하지 않습니다.
+원본 DW에 연결하도록 MCP의 DB 환경 변수를 설정한 뒤 실험 루트에서 다음 검증을 실행합니다.
 
 ```bash
-TEST_DATABASE_URL='postgresql://test_user:test_password@localhost:5432/test_db' \
-  python3 -m pytest -q -m integration
+PYTHONPATH=text_to_sql_mcp python3 text_to_sql_mcp/tests/verify_dw_reports.py
 ```
 
-통합 테스트는 중복·NULL·필터·페이지 조회, 소문자와 인용된 대문자 식별자, 실제 숫자·날짜·시각 자료형 및 읽기 전용 트랜잭션을 검증합니다. `TEST_DATABASE_URL`이 없으면 건너뜁니다.
+이 검증은 314문항에 대응하는 업무 도구를 직접 호출해 같은 PostgreSQL에서 실행한 기준 SQL의 전체 결과와 비교합니다. 저장된 정답과의 차이도 별도로 보고합니다. 쿼리 패턴을 업데이트할 때는 `tests/build_report_catalog.py`로 인자화된 정의와 테스트 매핑을 준비하고, 변경된 SQL과 결과를 검토합니다.

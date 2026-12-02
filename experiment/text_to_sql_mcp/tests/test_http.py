@@ -82,23 +82,82 @@ def http_servers():
 
 
 @pytest.mark.anyio
-async def test_http_initialization_listing_and_missing_credentials(http_servers):
+async def test_http_initialization_paginates_tools_and_checks_scope(http_servers):
     async with http_transport(http_servers["real"]) as (read, write, get_session_id):
         async with ClientSession(read, write) as session:
             initialized = await session.initialize()
             assert initialized.serverInfo.name == "PostgreSQL Column Query"
             assert get_session_id()
-            listed = await session.list_tools()
-            assert len(listed.tools) == 1530
-            response = await session.call_tool("get_fclt_org_dlc_key_dlc_key", {})
-            assert response.isError
-            assert "DB_NAME" in response.content[0].text
-            invalid_filter = await session.call_tool("get_fclt_org_dlc_key_dlc_key", {"filters": {"UNKNOWN": 1}})
-            assert invalid_filter.isError
-            assert "등록된 컬럼명" in invalid_filter.content[0].text
-            invalid_input = await session.call_tool("get_fclt_org_dlc_key_dlc_key", {"limit": 0})
-            assert invalid_input.isError
-            assert "limit" in invalid_input.content[0].text
+            page = await session.list_tools()
+            names = {tool.name for tool in page.tools}
+            assert len(page.tools) == 40 and page.nextCursor
+            while page.nextCursor:
+                page = await session.list_tools(cursor=page.nextCursor)
+                assert names.isdisjoint(tool.name for tool in page.tools)
+                names.update(tool.name for tool in page.tools)
+            assert sum(name.startswith("get_") and name.endswith("_rows") for name in names) == 97
+            assert "execute_readonly_query" not in names
+            assert "get_fclt_org_dlc_key_dlc_key" not in names
+            response = await session.call_tool("get_fclt_org_dlc_key_rows", {})
+            assert response.isError and "DB_NAME" in response.content[0].text
+            invalid_scope = await session.call_tool("get_fclt_org_dlc_key_rows", {"allowed_tables": []})
+            assert invalid_scope.isError and "요청 범위" in invalid_scope.content[0].text
+            invalid_filter = await session.call_tool("get_fclt_org_dlc_key_rows", {
+                "filters": [{"column": "UNKNOWN", "value": 1}],
+            })
+            assert invalid_filter.isError and "컬럼명" in invalid_filter.content[0].text
+
+
+@pytest.mark.anyio
+async def test_http_sorts_complete_rows_without_database_credentials(http_servers):
+    async with http_transport(http_servers["real"]) as (read, write, _):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            rows = [["B", None, "b"], ["A", 2, "first"], ["A", None, "a"], ["A", 3, "highest"],
+                    ["A", 2, "second"], ["A", 2, "first"], [None, 4, "last"]]
+            result = await session.call_tool("sort_rows", {
+                "rows": rows, "order_by": [{"column_index": 0}, {"column_index": 1, "direction": "desc"}],
+            })
+            assert not result.isError, result.content
+            assert result.structuredContent == {"rows": [rows[index] for index in (3, 1, 4, 5, 2, 0, 6)]}
+
+            lower = "10.00000000000000000001"
+            higher = "10.00000000000000000002"
+            result = await session.call_tool("sort_rows", {
+                "rows": [[higher], [2.5], [None], [lower], [2]],
+                "order_by": [{"column_index": 0, "value_type": "numeric"}],
+            })
+            assert not result.isError, result.content
+            ordered = result.structuredContent["rows"]
+            assert ordered == [[2], [2.5], [lower], [higher], [None]]
+            assert [type(row[0]) for row in ordered] == [int, float, str, str, type(None)]
+
+            for rows, expected in [
+                ([["2"], ["10"]], [["10"], ["2"]]),
+                ([[True], [False]], [[False], [True]]),
+                ([[10], [2.5], [None]], [[2.5], [10], [None]]),
+                ([], []),
+            ]:
+                result = await session.call_tool("sort_rows", {"rows": rows, "order_by": [{"column_index": 0}]})
+                assert not result.isError, result.content
+                assert result.structuredContent == {"rows": expected}
+
+
+@pytest.mark.anyio
+async def test_http_rejects_invalid_sort_inputs(http_servers):
+    async with http_transport(http_servers["real"]) as (read, write, _):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            for invalid in [
+                {"rows": [[1], [2, 3]]}, {"rows": [[]]}, {"rows": [[{}]]}, {"rows": [[1], ["2"]]},
+                {"order_by": []}, {"order_by": [{"column_index": -1}]}, {"order_by": [{"column_index": True}]},
+                {"order_by": [{"column_index": 1}]}, {"order_by": [{"column_index": 0, "direction": "down"}]},
+                {"rows": [["NaN"]], "order_by": [{"column_index": 0, "value_type": "numeric"}]},
+                {"rows": [[True]], "order_by": [{"column_index": 0, "value_type": "numeric"}]},
+            ]:
+                arguments = {"rows": [[1], [2]], "order_by": [{"column_index": 0}], **invalid}
+                result = await session.call_tool("sort_rows", arguments)
+                assert result.isError, invalid
 
 
 @pytest.mark.anyio
@@ -106,16 +165,13 @@ async def test_http_successful_structured_tool_call(http_servers):
     async with http_transport(http_servers["fixture"]) as (read, write, _):
         async with ClientSession(read, write) as session:
             await session.initialize()
-            for name, table, column in [
-                ("get_fclt_org_dlc_key_dlc_key", "FCLT_ORG_DLC_KEY", "DLC_KEY"),
-                ("get_space_supervisor_usage_sqft", "SPACE_SUPERVISOR_USAGE", "SQFT"),
-            ]:
-                result = await session.call_tool(name, {"filters": {column: "selected"}, "limit": 3, "distinct": True})
-                assert not result.isError
-                assert result.structuredContent == {
-                    "table": table, "column": column, "values": ["selected"], "returned_count": 1,
-                    "limit": 3, "offset": 0, "distinct": True, "has_more": False,
-                }
+            result = await session.call_tool("get_fclt_org_dlc_key_rows", {
+                "columns": ["DLC_KEY"], "filters": [{"column": "DLC_KEY", "value": "selected"}],
+            })
+            assert not result.isError
+            assert result.structuredContent == {
+                "columns": ["sample_value"], "rows": [["selected"]], "row_count": 1, "result_id": None,
+            }
 
 
 @pytest.mark.anyio
@@ -124,19 +180,17 @@ async def test_http_clients_have_independent_sessions(http_servers):
         sessions = []
         session_ids = []
         for _ in range(2):
-            read, write, get_session_id = await stack.enter_async_context(
-                http_transport(http_servers["fixture"]),
-            )
+            read, write, get_session_id = await stack.enter_async_context(http_transport(http_servers["fixture"]))
             session = await stack.enter_async_context(ClientSession(read, write))
             await session.initialize()
             sessions.append(session)
             session_ids.append(get_session_id())
         assert all(session_ids) and session_ids[0] != session_ids[1]
         results = await asyncio.gather(*(
-            session.call_tool("get_fclt_org_dlc_key_dlc_key", {"filters": {"DLC_KEY": value}})
+            session.call_tool("get_fclt_org_dlc_key_rows", {"filters": [{"column": "DLC_KEY", "value": value}]})
             for session, value in zip(sessions, ("first-client", "second-client"))
         ))
-        assert [result.structuredContent["values"] for result in results] == [["first-client"], ["second-client"]]
+        assert [result.structuredContent["rows"] for result in results] == [[["first-client"]], [["second-client"]]]
 
 
 @pytest.mark.anyio

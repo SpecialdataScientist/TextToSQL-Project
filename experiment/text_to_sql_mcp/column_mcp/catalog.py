@@ -8,6 +8,9 @@ import re
 from .config import PROJECT_ROOT
 
 
+SCHEMA_PATH = PROJECT_ROOT / "dataset/db_schema.json"
+
+
 class CatalogError(ValueError):
     """The source schema or the column descriptions are inconsistent."""
 
@@ -83,7 +86,7 @@ def load_catalog(
     schema_path: Path | None = None,
     descriptions_path: Path | None = None,
 ) -> tuple[Table, ...]:
-    source = _read_json(schema_path or PROJECT_ROOT / "dataset/db_schema.json")
+    source = _read_json(schema_path or SCHEMA_PATH)
     descriptions = _read_json(descriptions_path or PROJECT_ROOT / "dataset/column_descriptions.json")
     if not isinstance(source, list) or not source or not isinstance(descriptions, dict):
         raise CatalogError("스키마는 비어 있지 않은 배열, 컬럼 설명은 객체여야 합니다.")

@@ -7,7 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from column_mcp.config import Settings
-from column_mcp.database import Database, QueryError, QueryOptions, build_query, serialize_value
+from column_mcp.database import Database, QueryError, QueryOptions, build_enrollment_range_query, build_query, serialize_value
 
 
 def test_safe_query_uses_identifiers_and_bound_values(catalog):
@@ -33,6 +33,13 @@ def test_preserved_identifiers_and_empty_filters(catalog):
     assert query.as_string().startswith('SELECT "FCLT_ORGANIZATION_KEY" FROM "public"."FCLT_ORG_DLC_KEY"')
     assert "WHERE" not in query.as_string()
     assert params == [101, 0]
+
+
+def test_enrollment_query_respects_preserved_identifiers():
+    query = build_enrollment_range_query(Settings(schema='odd"schema', identifier_case="preserve")).as_string()
+    assert 'FROM "odd""schema"."TIP_SUBJECT_OFFERED"' in query
+    assert 'FROM "odd""schema"."TIP_DETAIL"' in query
+    assert 'detail."SUBJECT_ID" = offered."SUBJECT_ID"' in query
 
 
 @pytest.mark.parametrize("filters", [{"UNKNOWN": 1}, {"DLC_KEY; DROP TABLE t": "x"}, {"dlc_key": "x"}, {"DLC_KEY": float("nan")}])
@@ -76,6 +83,19 @@ def mock_connection(monkeypatch, rows=(), error=None):
     connect = AsyncMock(return_value=connection, side_effect=error)
     monkeypatch.setattr(psycopg.AsyncConnection, "connect", connect)
     return connect, connection, cursor
+
+
+@pytest.mark.anyio
+async def test_enrollment_range_uses_bound_departments_and_preserves_precision(monkeypatch):
+    departments = ["Chemistry", "Biology", "department with ' quote"]
+    average = "19.4666666666666667"
+    _, connection, cursor = mock_connection(monkeypatch, [("Chemistry", Decimal(average)), ("Biology", None)])
+    result = await Database(Settings(dbname="test", user="reader")).average_subject_enrollment_range(departments)
+    assert result.model_dump(mode="json") == {"rows": [["Chemistry", average], ["Biology", None]]}
+    connection.set_read_only.assert_awaited_once_with(True)
+    query, params = cursor.execute.await_args_list[1].args
+    assert all(department not in query.as_string() for department in departments)
+    assert params == (departments, "NM")
 
 
 @pytest.mark.anyio

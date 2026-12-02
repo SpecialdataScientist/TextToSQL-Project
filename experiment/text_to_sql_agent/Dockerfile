@@ -3,7 +3,7 @@ FROM python:3.10-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     AGENT_HOST=0.0.0.0 \
-    AGENT_PORT=31067
+    AGENT_PORT=80
 
 WORKDIR /app/text_to_sql_agent
 COPY requirements.txt ./

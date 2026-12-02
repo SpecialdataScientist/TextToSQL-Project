@@ -2,51 +2,72 @@ from mcp.server.fastmcp.exceptions import ToolError
 import pytest
 
 from column_mcp.config import Settings
-from column_mcp.database import ColumnResult
+from column_mcp.results import QueryRows
 from column_mcp.server import create_server
 
 
 class RecordingDatabase:
     def __init__(self):
+        self.settings = Settings()
         self.calls = []
 
-    async def query_column(self, table, column, options):
-        self.calls.append((table.name, column.name, options))
-        return ColumnResult(
-            table=table.name, column=column.name, values=[column.name], returned_count=1,
-            limit=options.limit, offset=options.offset, distinct=options.distinct, has_more=False,
-        )
+    async def query_result(self, statement, params, store, *, raw=False):
+        self.calls.append((statement, params, raw))
+        return QueryRows(columns=["sample"], rows=[["value"]], row_count=1)
 
 
 @pytest.mark.anyio
-async def test_registration_schemas_and_correct_column_binding(catalog):
+async def test_registration_schemas_and_correct_table_binding(catalog):
     database = RecordingDatabase()
     server = create_server(Settings(), catalog=catalog, database=database)
-    tools = await server.list_tools()
-    assert len(tools) == 1530
-    for tool in tools:
-        assert set(tool.inputSchema["properties"]) == {"filters", "limit", "offset", "distinct"}
-        assert tool.inputSchema["properties"]["limit"]["maximum"] == 1000
-        assert tool.annotations.readOnlyHint is True
-        assert tool.outputSchema["properties"]["values"]["type"] == "array"
-        assert "filters 컬럼" in tool.description
-    for name in [tools[0].name, tools[1].name, tools[-1].name]:
-        await server.call_tool(name, {"filters": None, "limit": 3, "offset": 2, "distinct": True})
-    assert [(table, col) for table, col, _ in database.calls] == [
-        ("FCLT_ORG_DLC_KEY", "FCLT_ORGANIZATION_KEY"), ("FCLT_ORG_DLC_KEY", "DLC_KEY"),
-        ("LIBRARY_RESERVE_MATRL_DETAIL", "WAREHOUSE_LOAD_DATE"),
-    ]
-    assert all(options.limit == 3 and options.offset == 2 and options.distinct for _, _, options in database.calls)
+    all_tools = await server.list_tools()
+    row_tools = {tool.name: tool for tool in all_tools if tool.name.startswith("get_")}
+    assert len(row_tools) == 97
+    assert all(tool.annotations.readOnlyHint for tool in all_tools)
+    assert "execute_readonly_query" not in {tool.name for tool in all_tools}
+    name = "get_fclt_org_dlc_key_rows"
+    assert row_tools[name].description.startswith("Tables: FCLT_ORG_DLC_KEY\n")
+    await server.call_tool(name, {
+        "columns": ["DLC_KEY"], "filters": [{"column": "FCLT_ORGANIZATION_KEY", "value": "ORG1"}],
+        "order_by": [{"column": "DLC_KEY", "direction": "desc"}], "limit": 3, "offset": 2,
+    })
+    statement, params, raw = database.calls[0]
+    assert statement.as_string() == (
+        'SELECT "dlc_key" FROM ONLY "public"."fclt_org_dlc_key" WHERE "fclt_organization_key" = %s'
+        ' ORDER BY "dlc_key" DESC NULLS LAST, ctid LIMIT %s OFFSET %s'
+    )
+    assert params == ["ORG1", 3, 2] and not raw
 
 
 @pytest.mark.anyio
-@pytest.mark.parametrize("arguments", [{"limit": 0}, {"limit": "5"}, {"limit": True}, {"distinct": "false"}, {"offset": -1}])
+@pytest.mark.parametrize("arguments", [
+    {"limit": 0}, {"limit": "5"}, {"limit": True}, {"offset": -1}, {"allowed_tables": []},
+    {"columns": ["UNKNOWN"]}, {"filters": [{"column": "DLC_KEY", "operator": "in", "value": "A"}]},
+])
 async def test_mcp_input_validation(catalog, arguments):
     database = RecordingDatabase()
     server = create_server(Settings(), catalog=catalog[:1], database=database)
     with pytest.raises(ToolError):
-        await server.call_tool("get_fclt_org_dlc_key_dlc_key", arguments)
+        await server.call_tool("get_fclt_org_dlc_key_rows", arguments)
     assert database.calls == []
+
+
+@pytest.mark.anyio
+async def test_report_parameters_are_bound_and_all_tables_are_checked(catalog):
+    import json
+    from pathlib import Path
+
+    manifest = json.loads(Path(__file__).with_name("report_cases.json").read_text())
+    case = manifest["dw_4"]
+    database = RecordingDatabase()
+    server = create_server(Settings(), catalog=catalog, database=database)
+    with pytest.raises(ToolError, match="요청 범위"):
+        await server.call_tool(case["tool"], {"criteria": case["criteria"], "allowed_tables": case["table_name"][:-1]})
+    assert not database.calls
+    criteria = {**case["criteria"], "department_name": "Biology"}
+    await server.call_tool(case["tool"], {"criteria": criteria, "allowed_tables": case["table_name"]})
+    statement, params, raw = database.calls[0]
+    assert raw and "Biology" in params and "Biology" not in statement
 
 
 def test_http_configuration_and_transport_security(catalog):

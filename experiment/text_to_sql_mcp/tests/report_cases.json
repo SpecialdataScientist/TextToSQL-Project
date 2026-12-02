@@ -1,0 +1,3972 @@
+{
+  "dw_3": {
+    "tool": "report_course_department_name_1568161038",
+    "criteria": {
+      "top_n": 10,
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Political Science",
+      "excluded_department_code": "17"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_4": {
+    "tool": "report_academic_year_academic_year_3828935df6",
+    "criteria": {
+      "library_material_status_key": "U",
+      "min_total_units": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_RESERVE_MATRL_DETAIL"
+    ]
+  },
+  "dw_5": {
+    "tool": "report_department_department_name_d1de894308",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_6": {
+    "tool": "report_academic_year_academic_year_desc_34dcbaf662",
+    "criteria": {
+      "term_status": "Previous",
+      "department_name": "Mathematics",
+      "min_total_units": 100,
+      "hgn_desc": "Undergraduate"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_11": {
+    "tool": "report_material_offer_dept_name_d7b27b0035",
+    "criteria": {
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology",
+      "excluded_tip_material_status_key": "NM"
+    },
+    "table_name": [
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_13": {
+    "tool": "report_academic_year_offer_dept_name_853b96b243",
+    "criteria": {
+      "rn": 1,
+      "offer_dept_name": "Chemistry",
+      "term_status_indicator": "P"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "LIBRARY_RESERVE_MATRL_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_14": {
+    "tool": "report_department_department_name_73f3dbdc7e",
+    "criteria": {
+      "min_total_units": 0,
+      "is_degree_granting": "Y",
+      "excluded_offer_dept_name": "Biology",
+      "excluded_offer_dept_name_2": "Chemistry"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_15": {
+    "tool": "report_student_first_name_b42b3614c4",
+    "criteria": {
+      "student_year": "G",
+      "is_degree_granting": "Y",
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_16": {
+    "tool": "report_department_department_name_ec08d48303",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_17": {
+    "tool": "report_facility_fclt_building_key_c3d19b4220",
+    "criteria": {
+      "building_type": "ACADEMIC",
+      "min_num_of_rooms": 10,
+      "site": "MIT",
+      "excluded_building_name": "Ray and Maria Stata Center",
+      "excluded_fclt_building_key": "32"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_18": {
+    "tool": "report_student_department_name_7d839f87ad",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "student_year": "G",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_20": {
+    "tool": "report_student_department_name_227145e3bb",
+    "criteria": {
+      "student_year": "G",
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_22": {
+    "tool": "report_academic_year_academic_year_desc_13922b12d1",
+    "criteria": {
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_23": {
+    "tool": "report_course_department_name_3d15f38732",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "excluded_department_name": "Chemistry",
+      "excluded_department_name_2": "Biology"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_24": {
+    "tool": "report_academic_year_academic_year_bc211672a9",
+    "criteria": {
+      "is_current_term": "Y",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_28": {
+    "tool": "report_facility_building_type_name_a033a31a3f",
+    "criteria": {
+      "min_area": 0,
+      "min_num_of_rooms": 0,
+      "building_type": "ACADEMIC",
+      "site": "MIT"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_29": {
+    "tool": "report_department_subject_id_f8ac026af6",
+    "criteria": {
+      "school_name": "Engineering",
+      "department_name": "Electrical Eng & Computer Sci",
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_31": {
+    "tool": "report_student_subject_title_a577d08a60",
+    "criteria": {
+      "max_num_enrolled_students": 5,
+      "min_num_enrolled_students": 50,
+      "school_name": "Engineering",
+      "excluded_offer_dept_name": "Chemistry",
+      "excluded_offer_dept_name_2": "Biology"
+    },
+    "table_name": [
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_34": {
+    "tool": "report_academic_year_academic_year_ab418aa327",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_term_start_date": "2010-01-01",
+      "is_regular_term": "Y"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_35": {
+    "tool": "report_department_rows_d40a63557b",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_num_enrolled_students": 0,
+      "excluded_department_name": "Political Science",
+      "excluded_department_code": "17",
+      "max_rn": 10
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_36": {
+    "tool": "report_course_department_name_2a274f1b28",
+    "criteria": {
+      "pattern_department_name": "%Engineering%",
+      "is_degree_granting": "Y",
+      "excluded_sis_admin_department_name": "MECHANICAL ENGINEERING"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_37": {
+    "tool": "report_academic_year_activity_title_fdc8bd1e3a",
+    "criteria": {
+      "top_n": 10,
+      "department_name": "Mathematics",
+      "term_code": "2021JA",
+      "min_lecture_units": 3
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "IAP_SUBJECT_DETAIL"
+    ]
+  },
+  "dw_38": {
+    "tool": "report_department_department_name_5db752ab1a",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_subject_id": 5
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_40": {
+    "tool": "report_academic_year_academic_year_e8c96f75cf",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "is_variable_units": "N",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_41": {
+    "tool": "report_academic_year_academic_year_7ca5e03b7f",
+    "criteria": {
+      "term_duration": "Full Term Subject",
+      "is_current_term": "N",
+      "term_status_indicator": "P",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_42": {
+    "tool": "report_academic_year_academic_year_5c52e4a750",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "min_num_enrolled_students": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_46": {
+    "tool": "report_academic_year_academic_year_905cc7bafc",
+    "criteria": {
+      "is_regular_term": "Y",
+      "department_name": "Mathematics",
+      "total_units": 0
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_47": {
+    "tool": "report_space_space_usage_cc1991b7ca",
+    "criteria": {
+      "building_key": "32",
+      "min_room_square_footage": 10,
+      "space_usage": "%STORAGE%"
+    },
+    "table_name": [
+      "SPACE_DETAIL",
+      "SPACE_USAGE"
+    ]
+  },
+  "dw_48": {
+    "tool": "report_department_department_name_4af660589c",
+    "criteria": {
+      "min_total_units": 0,
+      "min_num_enrolled_students": 1
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_49": {
+    "tool": "report_department_department_name_1fc0008cfa",
+    "criteria": {
+      "min_total_units": 10,
+      "max_total_units": 6,
+      "offer_school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Political Science",
+      "min_subject_id": 5
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_50": {
+    "tool": "report_course_undergrad_subjects_2021__0dc8fd7402",
+    "criteria": {
+      "pattern_term_code": "2021%",
+      "school_wide_electives": "U",
+      "department_name": "Mathematics",
+      "offer_school_name": "Science"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_51": {
+    "tool": "report_student_full_name_75b4cf6b1f",
+    "criteria": {
+      "student_year": "G",
+      "is_degree_granting": "Y",
+      "department_name": "Political Science",
+      "department_code": "17"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_52": {
+    "tool": "report_academic_year_academic_year_desc_aa05d45091",
+    "criteria": {
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_53": {
+    "tool": "report_department_department_name_9eed759376",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "course_level": "U"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_55": {
+    "tool": "report_academic_year_academic_year_3bc186a3e1",
+    "criteria": {
+      "library_material_status_key": "U",
+      "department_name": "Mathematics",
+      "is_offered_fall_term": "Y"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_RESERVE_MATRL_DETAIL"
+    ]
+  },
+  "dw_57": {
+    "tool": "report_academic_year_department_name_ea172e103d",
+    "criteria": {
+      "library_material_status_key": "U",
+      "is_offered_fall_term": "Y"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_RESERVE_MATRL_DETAIL"
+    ]
+  },
+  "dw_58": {
+    "tool": "report_department_department_code_43ec69e561",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5",
+      "excluded_department_code_2": "7",
+      "min_num_unique_subjects": 5
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_61": {
+    "tool": "report_department_department_name_be492adafc",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y",
+      "excluded_department_code": "17"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_62": {
+    "tool": "report_library_department_name_c97442c33c",
+    "criteria": {
+      "term_code": "2014FA",
+      "min_num_enrolled_students": 5,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_64": {
+    "tool": "report_department_department_name_25d718d453",
+    "criteria": {
+      "min_num_enrolled_students": 1,
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_65": {
+    "tool": "report_course_department_code_0e02f94dfb",
+    "criteria": {
+      "min_lecture_units": 3,
+      "excluded_department_code": "NIE",
+      "is_degree_granting": "Y",
+      "department_code": "18"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_67": {
+    "tool": "report_academic_year_academic_year_5fcc7fde83",
+    "criteria": {
+      "top_n": 10,
+      "department_name": "Mathematics",
+      "is_offered_fall_term": "Y"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_68": {
+    "tool": "report_department_department_name_e8163ed269",
+    "criteria": {
+      "rn": 1,
+      "is_degree_granting": "Y",
+      "course_level": "U"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_73": {
+    "tool": "report_academic_year_academic_year_ca2140379f",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_subject_id": 10
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_76": {
+    "tool": "report_facility_floor_7e9812fb7f",
+    "criteria": {
+      "site": "MIT",
+      "min_num_of_rooms": 50,
+      "building_type": "ACADEMIC",
+      "building_name": "Ray and Maria Stata Center",
+      "fclt_building_key": "32"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_78": {
+    "tool": "report_facility_rows_4a3d73a9de",
+    "criteria": {
+      "city": "CAMBRIDGE",
+      "min_assignable_area": 0,
+      "building_type": "ACADEMIC",
+      "building_name": "MACLAURIN BUILDINGS (3)"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_81": {
+    "tool": "report_department_department_name_92a698c351",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_83": {
+    "tool": "report_department_rows_23a5ff5018",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "course_level": "G",
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_84": {
+    "tool": "report_facility_organization_name_8d854b6517",
+    "criteria": {
+      "hierarchy_type": "Standard Hierarchy",
+      "excluded_organization_name": "CAMBRIDGE-MIT INST",
+      "hr_department_name": "Political Science"
+    },
+    "table_name": [
+      "FCLT_ORGANIZATION",
+      "HR_ORG_UNIT",
+      "MASTER_DEPT_HIERARCHY"
+    ]
+  },
+  "dw_86": {
+    "tool": "report_department_department_name_b0d7d6979a",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_87": {
+    "tool": "report_student_mit_id_406419c71d",
+    "criteria": {
+      "department_name": "Electrical Eng & Computer Sci",
+      "employee_type": "Student",
+      "value": 1
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SE_PERSON"
+    ]
+  },
+  "dw_91": {
+    "tool": "report_student_department_name_bccbe4ef22",
+    "criteria": {
+      "top_n": 10,
+      "course_level": "G",
+      "student_year": "G",
+      "excluded_department_code": "17",
+      "excluded_department_name": "Political Science"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_92": {
+    "tool": "report_department_subject_title_f553d58e59",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_93": {
+    "tool": "report_academic_year_num_enrolled_students_aff2dab952",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "term_status_indicator": "P",
+      "offer_dept_name": "Chemistry",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_94": {
+    "tool": "report_academic_year_academic_year_a87a0459dd",
+    "criteria": {
+      "is_current_term": "Y",
+      "min_total_units": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_96": {
+    "tool": "report_course_department_name_275781749b",
+    "criteria": {
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_98": {
+    "tool": "report_course_department_name_51a093ffa4",
+    "criteria": {
+      "is_offered_this_year": "Y",
+      "grade_type": "L",
+      "department_name": "Mathematics",
+      "department": "18"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_99": {
+    "tool": "report_facility_organization_name_4c77203595",
+    "criteria": {
+      "excluded_organization_name": "ADMISSIONS",
+      "excluded_organization_name_2": "CAMBRIDGE-MIT INST",
+      "min_num_of_supervisees": 1,
+      "min_num_of_supervisees_2": 0
+    },
+    "table_name": [
+      "FCLT_ORGANIZATION",
+      "SPACE_SUPERVISOR_USAGE",
+      "SPACE_UNIT"
+    ]
+  },
+  "dw_101": {
+    "tool": "report_academic_year_subject_id_102501bc07",
+    "criteria": {
+      "is_current_term": "Y",
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS_ALL",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_102": {
+    "tool": "report_facility_organization_id_c4a02e2dcf",
+    "criteria": {
+      "pattern_organization_name": "%Facilities%",
+      "excluded_organization_id": "138",
+      "excluded_organization_id_2": "250"
+    },
+    "table_name": [
+      "FCLT_ORG_DLC_KEY",
+      "FCLT_ORGANIZATION",
+      "HR_ORG_UNIT"
+    ]
+  },
+  "dw_103": {
+    "tool": "report_student_subject_title_a43dc27748",
+    "criteria": {
+      "term_code": "2019FA",
+      "offer_dept_name": "Chemistry",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_105": {
+    "tool": "report_academic_year_subject_id_a14d6586e8",
+    "criteria": {
+      "min_total_units": 9,
+      "term_code": "2014FA",
+      "min_num_enrolled_students": 5,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_106": {
+    "tool": "report_academic_year_academic_year_f8645532ef",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_107": {
+    "tool": "report_department_department_name_6c20b30a0a",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "top_n": 5,
+      "rn": 1
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_108": {
+    "tool": "report_academic_year_department_name_89a69e5182",
+    "criteria": {
+      "is_current_term": "Y",
+      "department_name": "Mathematics",
+      "min_subject_enrollment_number": 10
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_109": {
+    "tool": "report_facility_building_name_2553abf53b",
+    "criteria": {
+      "fclt_building_key": "32",
+      "site": "MIT"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_FLOOR",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_110": {
+    "tool": "report_department_department_name_f20ac9971a",
+    "criteria": {
+      "min_num_enrolled_students": 1,
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_111": {
+    "tool": "report_academic_year_academic_year_14f6ae6ce5",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_max_enrollment": 5
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "IAP_SUBJECT_DETAIL",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_113": {
+    "tool": "report_academic_year_academic_year_101afe8289",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "min_num_enrolled_students": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_114": {
+    "tool": "report_student_course_ed3dc6a1cc",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "course_level": "U",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_116": {
+    "tool": "report_department_department_name_e74b82607a",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_119": {
+    "tool": "report_facility_building_name_9fc89dc825",
+    "criteria": {
+      "city": "CAMBRIDGE",
+      "building_type": "RESIDENT",
+      "excluded_building_name": "Ray and Maria Stata Center"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_121": {
+    "tool": "report_material_rows_26b57cbd6d",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "tip_material_status_key": "RQ",
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology"
+    },
+    "table_name": [
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_123": {
+    "tool": "report_department_department_name_8ad811ef69",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_124": {
+    "tool": "report_library_department_name_528c05c46c",
+    "criteria": {
+      "term_code": "2014FA",
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Chemistry"
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_125": {
+    "tool": "report_department_rows_1190d799ef",
+    "criteria": {
+      "pattern_department_name": "%Science%",
+      "min_num_enrolled_students": 1,
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_126": {
+    "tool": "report_facility_building_number_e0c2450a26",
+    "criteria": {
+      "city": "CAMBRIDGE",
+      "building_type": "RESIDENT",
+      "excluded_building_name": "ASHDOWN HOUSE"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_127": {
+    "tool": "report_facility_building_type_name_de8a8b608e",
+    "criteria": {
+      "site": "MIT",
+      "excluded_building_name": "ASHDOWN HOUSE"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_129": {
+    "tool": "report_academic_year_academic_year_desc_23432aa436",
+    "criteria": {
+      "is_no_course_material": "N",
+      "offer_dept_name": "Biology",
+      "num_enrolled_students": 0
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_130": {
+    "tool": "report_library_offer_dept_name_ab8d981055",
+    "criteria": {
+      "term_code": "2009SP",
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology",
+      "min_num_enrolled_students": 10
+    },
+    "table_name": [
+      "LIBRARY_RESERVE_MATRL_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_131": {
+    "tool": "report_academic_year_academic_year_e29b743878",
+    "criteria": {
+      "department_name": "Mathematics",
+      "is_current_term": "Y"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_132": {
+    "tool": "report_academic_year_academic_year_desc_10b1bf1268",
+    "criteria": {
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_133": {
+    "tool": "report_course_subject_title_eb2556ebb6",
+    "criteria": {
+      "term_code": "2019FA",
+      "offer_dept_name": "Chemistry",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_134": {
+    "tool": "report_course_department_name_42aa7707bc",
+    "criteria": {
+      "term_code": "2021FA",
+      "term_code_2": "2022FA",
+      "department_name": "Mathematics",
+      "department_code": "18",
+      "min_num_enrolled_students": 100
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_138": {
+    "tool": "report_facility_rows_0c14d4122f",
+    "criteria": {
+      "building_type": "RESIDENT",
+      "site": "MIT"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_139": {
+    "tool": "report_academic_year_department_f45bab0d1b",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_140": {
+    "tool": "report_academic_year_department_name_2a6d288c3a",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_subject_enrollment_number": 10
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_141": {
+    "tool": "report_course_department_name_8a9d2b0f75",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_subject_id": 5,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_142": {
+    "tool": "report_course_sis_course_description_k_eab11bc428",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "school_name": "Engineering",
+      "academic_year": "2007",
+      "excluded_department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_143": {
+    "tool": "report_department_department_code_9aa8f42230",
+    "criteria": {
+      "term_code": "2019FA",
+      "offer_school_name": "Engineering",
+      "excluded_offer_dept_code": "17",
+      "rn": 1,
+      "excluded_department_code": "17"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_144": {
+    "tool": "report_facility_min_room_area_2c34839f04",
+    "criteria": {
+      "campus_sector": "WEST",
+      "access_level_code": 2,
+      "building_type": "ACADEMIC",
+      "excluded_building_type": "RESIDENT"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_145": {
+    "tool": "report_student_department_name_4819d16639",
+    "criteria": {
+      "top_n": 10,
+      "is_degree_granting": "Y",
+      "min_num_enrolled_students": 0,
+      "first_name": "Zoe",
+      "excluded_department_code": "17"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_146": {
+    "tool": "report_academic_year_academic_year_28422323a2",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_subject_id": 10
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_RESERVE_MATRL_DETAIL"
+    ]
+  },
+  "dw_147": {
+    "tool": "report_subject_department_name_14d6e49852",
+    "criteria": {
+      "school_name": "Engineering",
+      "department_name": "Electrical Eng & Computer Sci",
+      "min_value": 5
+    },
+    "table_name": [
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_150": {
+    "tool": "report_student_first_name_0896ab76dc",
+    "criteria": {
+      "department": "6",
+      "department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_152": {
+    "tool": "report_academic_year_academic_year_4847034d7c",
+    "criteria": {
+      "is_regular_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_153": {
+    "tool": "report_academic_year_department_name_57397dbc32",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_subject_enrollment_number": 10
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_155": {
+    "tool": "report_department_department_name_00e99a843b",
+    "criteria": {
+      "top_n": 1,
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_156": {
+    "tool": "report_department_department_name_2e4027123d",
+    "criteria": {
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_159": {
+    "tool": "report_course_department_name_f1b45693cf",
+    "criteria": {},
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_160": {
+    "tool": "report_facility_access_level_code_860aa985ee",
+    "criteria": {
+      "building_type": "ACADEMIC",
+      "min_value": 5
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_161": {
+    "tool": "report_academic_year_academic_year_8d93e83bd7",
+    "criteria": {
+      "is_regular_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_162": {
+    "tool": "report_academic_year_rows_6fe33916b4",
+    "criteria": {
+      "is_current_term": "Y",
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_163": {
+    "tool": "report_student_department_name_853a1e804a",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Biology"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_167": {
+    "tool": "report_subject_subject_title_2d9072ce18",
+    "criteria": {
+      "offer_dept_name": "Harvard Cross-Enrollment Prog",
+      "min_total_units": 0,
+      "excluded_offer_dept_name": "Chemistry"
+    },
+    "table_name": [
+      "SUBJECT_OFFERED",
+      "SUBJECT_SUMMARY",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_168": {
+    "tool": "report_department_department_name_7c1ea08a27",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_169": {
+    "tool": "report_department_school_name_547a1db828",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_num_enrolled_students": 0,
+      "school_name": "Science"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_172": {
+    "tool": "report_academic_year_academic_year_desc_59092024d8",
+    "criteria": {
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_173": {
+    "tool": "report_student_full_name_82eee18598",
+    "criteria": {
+      "pattern_email_address": "%mit.edu%",
+      "is_degree_granting": "Y",
+      "student_year": "G",
+      "first_name": "Zoe",
+      "department": "17"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_174": {
+    "tool": "report_academic_year_academic_year_ac28e8a240",
+    "criteria": {
+      "min_total_units": 0,
+      "department_name": "Mathematics",
+      "min_value": 5
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SUBJECT_OFFERED"
+    ]
+  },
+  "dw_176": {
+    "tool": "report_department_department_name_b6b2da5591",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "term_code": "2019FA",
+      "department_code": "18",
+      "min_subject_id": 5
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_177": {
+    "tool": "report_department_department_full_name_42193bad00",
+    "criteria": {
+      "min_enrolled_students_variance": 50,
+      "max_enrolled_students_variance": 10,
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_179": {
+    "tool": "report_department_department_name_672054d9fa",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_180": {
+    "tool": "report_academic_year_activity_title_e1bfc467ad",
+    "criteria": {
+      "is_cancelled": "N",
+      "term_description": "%Summer%",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "IAP_SUBJECT_DETAIL"
+    ]
+  },
+  "dw_181": {
+    "tool": "report_course_department_name_4ad7d4db7d",
+    "criteria": {
+      "top_n": 5,
+      "rn": 1,
+      "is_offered_this_year": "Y",
+      "grade_type": "L"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_182": {
+    "tool": "report_department_department_name_055de11550",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_183": {
+    "tool": "report_academic_year_academic_year_cdb82217fe",
+    "criteria": {
+      "is_current_term": "Y",
+      "min_num_enrolled_students": 0,
+      "department_name": "Mathematics",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_185": {
+    "tool": "report_academic_year_academic_year_42077035b4",
+    "criteria": {
+      "is_regular_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_187": {
+    "tool": "report_department_subject_title_c4c120941c",
+    "criteria": {
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_188": {
+    "tool": "report_department_department_name_6e4eeb2b4d",
+    "criteria": {
+      "term_code": "2021FA",
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "excluded_department_code": "15"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_191": {
+    "tool": "report_course_department_name_4be042eec8",
+    "criteria": {
+      "min_total_units": 0,
+      "is_degree_granting": "Y",
+      "excluded_department_code": "18"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_192": {
+    "tool": "report_department_department_name_34630779d3",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Mathematics",
+      "excluded_department_name_2": "Chemistry"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_194": {
+    "tool": "report_academic_year_academic_year_5aa5fa658f",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_195": {
+    "tool": "report_facility_building_name_a63ccc99cd",
+    "criteria": {
+      "building_type": "ACADEMIC",
+      "excluded_building_name": "BROWN BUILDING",
+      "min_value": 3
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_199": {
+    "tool": "report_subject_offer_dept_name_af37f79b4f",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology"
+    },
+    "table_name": [
+      "SUBJECT_OFFERED_SUMMARY",
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_200": {
+    "tool": "report_department_department_name_610ce2a751",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "7"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_206": {
+    "tool": "report_academic_year_academic_year_51fc9980ed",
+    "criteria": {
+      "is_current_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_207": {
+    "tool": "report_subject_subject_title_14853bc480",
+    "criteria": {
+      "top_n": 5,
+      "offer_dept_name": "Harvard Cross-Enrollment Prog",
+      "min_total_units": 0,
+      "excluded_offer_dept_name": "Chemistry"
+    },
+    "table_name": [
+      "SUBJECT_OFFERED",
+      "SUBJECT_SUMMARY",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_208": {
+    "tool": "report_academic_year_academic_year_b4ef249d86",
+    "criteria": {
+      "department_name": "Mathematics",
+      "is_offered_fall_term": "Y",
+      "grade_type": "L"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_209": {
+    "tool": "report_department_department_name_da4bcbfd5b",
+    "criteria": {
+      "course_level": "U",
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_210": {
+    "tool": "report_department_department_code_acdc67f5f4",
+    "criteria": {
+      "top_n": 3,
+      "is_degree_granting": "Y",
+      "excluded_sis_admin_department_name": "MANAGEMENT"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_211": {
+    "tool": "report_academic_year_academic_year_9c810b24dc",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "min_num_enrolled_students": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_212": {
+    "tool": "report_department_department_name_f4469bee9e",
+    "criteria": {
+      "department_name": "Mathematics",
+      "is_degree_granting": "Y",
+      "min_num_enrolled_students": 1
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_213": {
+    "tool": "report_academic_year_term_code_a70df7c789",
+    "criteria": {
+      "is_current_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_215": {
+    "tool": "report_academic_year_rows_10441595a7",
+    "criteria": {
+      "term_code": "2019FA",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_217": {
+    "tool": "report_student_subject_title_2cf924c9d9",
+    "criteria": {
+      "term_code": "2005FA",
+      "min_num_enrolled_students": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_218": {
+    "tool": "report_library_offer_dept_name_a996170e1e",
+    "criteria": {
+      "library_material_status_key": "U",
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology"
+    },
+    "table_name": [
+      "LIBRARY_RESERVE_MATRL_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_219": {
+    "tool": "report_department_subject_title_2fe82f91c9",
+    "criteria": {
+      "term_code": "2019FA",
+      "department_name": "Mathematics",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_221": {
+    "tool": "report_department_subject_title_4ea1b86ffd",
+    "criteria": {
+      "term_code": "2019FA",
+      "department_name": "Mathematics",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_222": {
+    "tool": "report_department_department_name_0286eadb6a",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "course_level": "G",
+      "excluded_department_name": "Chemistry",
+      "excluded_department_name_2": "Biology"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_223": {
+    "tool": "report_course_subject_title_8838ea52b3",
+    "criteria": {
+      "term_code": "2005FA",
+      "min_num_enrolled_students": 0,
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_224": {
+    "tool": "report_department_rows_61aa6d0982",
+    "criteria": {
+      "min_avg_total_units": 9,
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y",
+      "department_name": "Political Science",
+      "department": "17"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_225": {
+    "tool": "report_department_department_name_e92ed4359f",
+    "criteria": {
+      "term_code": "2021FA",
+      "excluded_department_code": "5",
+      "excluded_department_code_2": "7",
+      "min_subject_id": 5
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_226": {
+    "tool": "report_department_department_name_eecd41213b",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_228": {
+    "tool": "report_course_school_code_505a517abb",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "6"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_229": {
+    "tool": "report_academic_year_academic_year_271ec3fa0e",
+    "criteria": {
+      "is_regular_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_231": {
+    "tool": "report_academic_year_academic_year_c7af11535e",
+    "criteria": {
+      "min_value": 5,
+      "is_regular_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_232": {
+    "tool": "report_material_rows_0050dbf35e",
+    "criteria": {},
+    "table_name": [
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_233": {
+    "tool": "report_department_department_name_953c0d530c",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_num_enrolled_students": 0
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_235": {
+    "tool": "report_facility_building_name_9fc89dc825",
+    "criteria": {
+      "city": "CAMBRIDGE",
+      "building_type": "RESIDENT",
+      "excluded_building_name": "Ray and Maria Stata Center"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_237": {
+    "tool": "report_department_highest_avg_total_units_f243f1a9b1",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_238": {
+    "tool": "report_facility_rows_6fe9ab5adc",
+    "criteria": {
+      "building_number": "W85",
+      "building_type": "RESIDENT"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_239": {
+    "tool": "report_course_school_name_8fada43367",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_241": {
+    "tool": "report_student_subject_title_a43dc27748",
+    "criteria": {
+      "term_code": "2019FA",
+      "offer_dept_name": "Chemistry",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_243": {
+    "tool": "report_course_subject_code_e3e844eb6b",
+    "criteria": {
+      "total_units": 12,
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SUBJECT_OFFERED",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_245": {
+    "tool": "report_student_department_name_a7eabd8e48",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Chemistry",
+      "rn": 1,
+      "min_subject_id": 5
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_247": {
+    "tool": "report_department_subject_code_desc_266044a084",
+    "criteria": {
+      "top_n": 10,
+      "rn": 1,
+      "course_level": "G",
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_248": {
+    "tool": "report_academic_year_academic_year_11d5f74c1d",
+    "criteria": {
+      "is_regular_term": "Y",
+      "term_status": "Previous",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_250": {
+    "tool": "report_department_department_code_1a42300f5b",
+    "criteria": {
+      "department_code": "18"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_251": {
+    "tool": "report_academic_year_academic_year_14ae09aee3",
+    "criteria": {
+      "department_name": "Mathematics",
+      "enrollment_type": "Advance sign-up required",
+      "is_cancelled": "N"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "IAP_SUBJECT_DETAIL",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_252": {
+    "tool": "report_course_department_name_b53da8c17d",
+    "criteria": {
+      "school_name": "Engineering",
+      "school_name_2": "Non-MIT",
+      "excluded_department_name": "Political Science",
+      "min_total_units": 1000
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_254": {
+    "tool": "report_academic_year_academic_year_651fd75fbb",
+    "criteria": {
+      "is_current_term": "Y",
+      "min_total_units": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_255": {
+    "tool": "report_department_department_name_18c9ceeed9",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_256": {
+    "tool": "report_department_department_code_e4f92e4011",
+    "criteria": {
+      "school_name": "Science"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_257": {
+    "tool": "report_department_department_code_0f8aca65eb",
+    "criteria": {
+      "pattern_term_code": "2021%",
+      "rn": 1,
+      "excluded_department_code": "5",
+      "excluded_department_name": "Chemistry",
+      "min_subject_offered_summary_key": 5
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_258": {
+    "tool": "report_academic_year_academic_year_06975585a7",
+    "criteria": {
+      "department_name": "Mathematics",
+      "is_current_term": "N",
+      "term_description": "%Summer%"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_259": {
+    "tool": "report_academic_year_department_name_6a26eee75c",
+    "criteria": {
+      "is_regular_term": "Y"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_260": {
+    "tool": "report_course_department_name_4af96f3ea0",
+    "criteria": {
+      "term_code": "2022FA",
+      "min_total_units": 0,
+      "excluded_department_name": "Mathematics",
+      "excluded_department": "18"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_263": {
+    "tool": "report_course_sis_course_description_k_a251773a7e",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "school_name": "Engineering",
+      "academic_year": "2007",
+      "excluded_department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_264": {
+    "tool": "report_facility_building_name_fa97379b32",
+    "criteria": {
+      "city": "CAMBRIDGE",
+      "building_type": "RESIDENT",
+      "excluded_building_name": "Ray and Maria Stata Center"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_265": {
+    "tool": "report_facility_building_name_c50fc9982c",
+    "criteria": {
+      "top_n": 10,
+      "building_type": "ACADEMIC"
+    },
+    "table_name": [
+      "FCLT_BUILDING_HIST",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_266": {
+    "tool": "report_course_school_name_4ee199f0af",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_267": {
+    "tool": "report_student_school_name_898f966263",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Biology"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_269": {
+    "tool": "report_subject_department_name_50c9db135e",
+    "criteria": {
+      "total_units": 0,
+      "excluded_offer_dept_name": "Biology",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SUBJECT_OFFERED",
+      "SUBJECT_OFFERED_SUMMARY",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_271": {
+    "tool": "report_department_department_name_788ec1c0c1",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5",
+      "min_num_enrolled_students": 100
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_274": {
+    "tool": "report_academic_year_academic_year_b51608050b",
+    "criteria": {
+      "is_current_term": "Y",
+      "min_total_units": 0,
+      "department_name": "Mathematics",
+      "total_units": 0
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_275": {
+    "tool": "report_department_department_name_2a60d5d52b",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_278": {
+    "tool": "report_department_department_name_befa724ef6",
+    "criteria": {
+      "top_n": 1,
+      "is_degree_granting": "Y",
+      "course_level": "U",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_282": {
+    "tool": "report_academic_year_academic_year_4d89b595c9",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_term_start_date": "2010-01-01",
+      "is_regular_term": "Y"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_283": {
+    "tool": "report_department_department_name_797c68a17e",
+    "criteria": {
+      "term_rank": 1,
+      "is_degree_granting": "Y",
+      "term_code": "2016SP",
+      "excluded_department_name": "Chemistry"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_285": {
+    "tool": "report_department_department_name_c67a6d1f37",
+    "criteria": {
+      "term_code": "2019FA",
+      "department_name": "Mathematics",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_287": {
+    "tool": "report_department_department_name_011d9d762b",
+    "criteria": {
+      "department_name": "Mathematics",
+      "department_code": "18",
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_290": {
+    "tool": "report_facility_building_type_92bf18d650",
+    "criteria": {
+      "min_num_of_rooms": 10,
+      "building_type": "RESIDENT",
+      "ownership_type": "OWNED"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_291": {
+    "tool": "report_facility_building_name_df62551cfe",
+    "criteria": {
+      "min_assignable_area": 0,
+      "building_type": "ACADEMIC",
+      "site": "MIT",
+      "min_value": 3
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_292": {
+    "tool": "report_student_department_name_f42e0f2bc6",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "excluded_department_code": "5"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_293": {
+    "tool": "report_facility_building_name_72720c07f9",
+    "criteria": {
+      "city": "CAMBRIDGE",
+      "min_assignable_area": 0,
+      "building_type": "ACADEMIC",
+      "building_name": "MACLAURIN BUILDINGS (3)"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_294": {
+    "tool": "report_facility_city_name_17b4913f3e",
+    "criteria": {
+      "building_type": "RESIDENT",
+      "excluded_fclt_building_key": "32"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS"
+    ]
+  },
+  "dw_296": {
+    "tool": "report_course_department_name_0739c21e3a",
+    "criteria": {
+      "school_name": "Engineering",
+      "academic_year": "2008",
+      "is_degree_granting": "Y",
+      "excluded_department_code": "15",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_297": {
+    "tool": "report_department_rows_63a364e784",
+    "criteria": {
+      "pattern_program_title": "%Engineering%",
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "CIP",
+      "SIS_COURSE_DESCRIPTION"
+    ]
+  },
+  "dw_299": {
+    "tool": "report_academic_year_academic_year_e6ac59460b",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_total_units": 0,
+      "is_current_term": "Y"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_300": {
+    "tool": "report_department_subject_id_663256bc07",
+    "criteria": {
+      "term_code": "2016SP",
+      "min_total_units": 1,
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_302": {
+    "tool": "report_department_min_department_code_a6abf4ef45",
+    "criteria": {
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Physics"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_304": {
+    "tool": "report_department_department_code_36a735b5f6",
+    "criteria": {
+      "top_n": 5,
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5",
+      "excluded_department_code_2": "7"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_305": {
+    "tool": "report_subject_offer_dept_name_74ddf17337",
+    "criteria": {
+      "excluded_tip_material_status_key": "NM",
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology"
+    },
+    "table_name": [
+      "SUBJECT_OFFERED_SUMMARY",
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_307": {
+    "tool": "report_department_department_name_65b5e1cf3a",
+    "criteria": {
+      "term_code": "2019FA",
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "excluded_department_code": "15",
+      "min_num_enrolled_students": 0
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_308": {
+    "tool": "report_department_department_name_b4638d2ef9",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "7"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_309": {
+    "tool": "report_course_school_name_49b5d6acce",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_311": {
+    "tool": "report_facility_organization_name_55e9786dbd",
+    "criteria": {
+      "min_num_of_supervisees": 1,
+      "excluded_organization_name": "ADMISSIONS",
+      "excluded_organization_name_2": "CAMBRIDGE-MIT INST",
+      "min_num_of_supervisees_2": 0
+    },
+    "table_name": [
+      "FCLT_ORGANIZATION",
+      "SPACE_SUPERVISOR_USAGE",
+      "SPACE_UNIT"
+    ]
+  },
+  "dw_312": {
+    "tool": "report_student_first_name_530dca8aec",
+    "criteria": {
+      "department": "6",
+      "department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_313": {
+    "tool": "report_course_department_name_8d23cc8995",
+    "criteria": {
+      "top_n": 10,
+      "school_name": "Engineering",
+      "school_name_2": "Non-MIT",
+      "excluded_department_name": "Political Science",
+      "rn": 1,
+      "min_total_units": 1000
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_314": {
+    "tool": "report_student_department_name_d859dea123",
+    "criteria": {
+      "student_year": "G",
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Chemistry",
+      "min_subject_id": 5
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_315": {
+    "tool": "report_student_full_name_2abc265870",
+    "criteria": {
+      "department_name": "Electrical Eng & Computer Sci",
+      "first_name": "Kevin",
+      "department": "6"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_316": {
+    "tool": "report_academic_year_academic_year_8fe5655ab2",
+    "criteria": {
+      "min_num_enrolled_students": 10,
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "SUBJECT_OFFERED_SUMMARY",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_317": {
+    "tool": "report_department_department_name_6b776e20cb",
+    "criteria": {
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_319": {
+    "tool": "report_course_department_name_1888fec126",
+    "criteria": {
+      "max_rn": 10,
+      "tip_material_key": "N/ACourse has no materials%"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_DETAIL",
+      "TIP_MATERIAL_STATUS"
+    ]
+  },
+  "dw_320": {
+    "tool": "report_material_offer_dept_name_6b99e68271",
+    "criteria": {
+      "min_record_count": 0,
+      "offer_dept_name": "Chemistry"
+    },
+    "table_name": [
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_321": {
+    "tool": "report_course_sis_admin_department_nam_f5f7b80010",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "excluded_sis_admin_department_name": "MECHANICAL ENGINEERING"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_323": {
+    "tool": "report_library_department_name_90896e18f6",
+    "criteria": {
+      "term_code": "2014FA",
+      "min_num_enrolled_students": 5,
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_324": {
+    "tool": "report_facility_building_name_6044d6bfa7",
+    "criteria": {
+      "site": "MIT",
+      "building_type": "ACADEMIC",
+      "excluded_fclt_building_key": "39",
+      "min_fclt_floor_key": 1
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_326": {
+    "tool": "report_student_department_name_221fba44b7",
+    "criteria": {
+      "student_year": "G",
+      "min_full_name": 0,
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "excluded_department_code": "5"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_327": {
+    "tool": "report_department_department_name_23773fded4",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "school_name": "Engineering",
+      "excluded_department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_330": {
+    "tool": "report_facility_fclt_building_key_389570d558",
+    "criteria": {
+      "building_type": "ACADEMIC",
+      "min_num_of_rooms": 10,
+      "site": "MIT",
+      "excluded_building_name": "Ray and Maria Stata Center",
+      "excluded_fclt_building_key": "32"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_331": {
+    "tool": "report_department_subject_id_857345ad73",
+    "criteria": {
+      "term_code": "2016SP",
+      "min_total_units": 1,
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_332": {
+    "tool": "report_academic_year_academic_year_75ee82950b",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "min_num_enrolled_students": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_333": {
+    "tool": "report_student_department_name_d9dc6138b9",
+    "criteria": {
+      "student_year": "G",
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_336": {
+    "tool": "report_academic_year_academic_year_a619a12589",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_337": {
+    "tool": "report_library_department_name_10285eba61",
+    "criteria": {
+      "term_code": "2019FA",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_340": {
+    "tool": "report_department_department_code_26921a5c91",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_sis_admin_department_name": "MANAGEMENT"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_341": {
+    "tool": "report_academic_year_academic_year_b84cd92ea0",
+    "criteria": {
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology",
+      "min_num_enrolled_students": 10
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "SUBJECT_OFFERED_SUMMARY",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_342": {
+    "tool": "report_student_department_name_3cf40b5f77",
+    "criteria": {
+      "top_n": 10,
+      "student_year": "G",
+      "is_degree_granting": "Y",
+      "department_code": "17",
+      "rn": 1,
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_343": {
+    "tool": "report_department_department_name_3e9508138b",
+    "criteria": {
+      "min_value": 5,
+      "term_code": "2021FA",
+      "excluded_department_code": "5",
+      "excluded_department_code_2": "7"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_345": {
+    "tool": "report_department_department_name_08429c3e75",
+    "criteria": {
+      "min_min_total_units": 12,
+      "min_num_enrolled_students": 10,
+      "department_name": "Mathematics",
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_348": {
+    "tool": "report_department_rows_750319f6c6",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_349": {
+    "tool": "report_department_department_name_0e17f0d868",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_350": {
+    "tool": "report_department_department_full_name_c6f27bea02",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics",
+      "min_value": 5
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_351": {
+    "tool": "report_course_department_name_902f1f8048",
+    "criteria": {
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_354": {
+    "tool": "report_facility_dlc_name_1bfb268707",
+    "criteria": {
+      "hierarchy_type": "Standard Hierarchy",
+      "dlc_name": "Political Science",
+      "excluded_organization_id": "138",
+      "excluded_organization_id_2": "250"
+    },
+    "table_name": [
+      "FCLT_ORG_DLC_KEY",
+      "FCLT_ORGANIZATION",
+      "MASTER_DEPT_HIERARCHY"
+    ]
+  },
+  "dw_355": {
+    "tool": "report_department_department_name_5df983c050",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_356": {
+    "tool": "report_library_department_name_c74ecd11e9",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_num_enrolled_students": 0
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_359": {
+    "tool": "report_academic_year_academic_year_8a00e13e20",
+    "criteria": {
+      "is_regular_term": "Y",
+      "department_name": "Mathematics",
+      "hgn_desc": "Undergraduate",
+      "min_value": "0.6",
+      "min_total_count": 0
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_361": {
+    "tool": "report_course_department_name_dcaa25de9c",
+    "criteria": {
+      "is_offered_this_year": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_362": {
+    "tool": "report_course_department_name_807811ee1f",
+    "criteria": {
+      "term_code": "2022FA",
+      "is_degree_granting": "Y",
+      "excluded_department_code": "6",
+      "min_subject_id": 0
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_363": {
+    "tool": "report_course_department_name_561bf3b8c9",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "is_degree_granting": "Y",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION"
+    ]
+  },
+  "dw_366": {
+    "tool": "report_department_subject_title_32b671ae6f",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "term_code": "2016SP",
+      "offer_dept_name": "Chemistry",
+      "value": 1
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_369": {
+    "tool": "report_course_school_name_185b217a47",
+    "criteria": {
+      "excluded_department_code": "7",
+      "total_units": 0,
+      "min_value": 0,
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_370": {
+    "tool": "report_department_department_name_1ef6167a63",
+    "criteria": {
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5",
+      "min_num_enrolled_students": 100
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_371": {
+    "tool": "report_department_offer_school_name_1f32479ed7",
+    "criteria": {
+      "term_code": "2016SP",
+      "min_total_units": 1,
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_372": {
+    "tool": "report_department_subject_title_7fd6a8c677",
+    "criteria": {
+      "min_value": 5,
+      "offer_school_name": "Engineering",
+      "min_total_units": 0,
+      "department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_373": {
+    "tool": "report_department_department_name_f44cb3f9bb",
+    "criteria": {
+      "min_value": 5,
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y",
+      "school_name": "Science"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_374": {
+    "tool": "report_facility_building_number_cb0ea0365c",
+    "criteria": {
+      "city": "CAMBRIDGE",
+      "building_type": "RESIDENT",
+      "excluded_building_name": "ASHDOWN HOUSE"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_376": {
+    "tool": "report_course_school_name_494179c94f",
+    "criteria": {
+      "top_n": 10,
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "rn": 1,
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_378": {
+    "tool": "report_academic_year_academic_year_desc_0c77d6eaa0",
+    "criteria": {
+      "department_name": "Mathematics",
+      "is_offered_fall_term": "Y",
+      "min_num_enrolled_students": 1
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_379": {
+    "tool": "report_department_school_name_29cb734fc4",
+    "criteria": {
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_381": {
+    "tool": "report_academic_year_academic_year_f9b8e185a8",
+    "criteria": {
+      "is_regular_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_382": {
+    "tool": "report_department_department_name_c9d6f6e7f9",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "course_level": "G",
+      "excluded_department_code": "7"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_383": {
+    "tool": "report_academic_year_activity_title_6b7d4ea4a5",
+    "criteria": {
+      "min_lecture_units": 3,
+      "term_code": "2021JA",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "IAP_SUBJECT_DETAIL"
+    ]
+  },
+  "dw_384": {
+    "tool": "report_academic_year_academic_year_cd3fb8b236",
+    "criteria": {
+      "department_name": "Mathematics",
+      "is_offered_this_year": "Y",
+      "min_total_units": 6
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_386": {
+    "tool": "report_department_course_103d81f0fb",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_390": {
+    "tool": "report_department_department_name_28c33197f4",
+    "criteria": {
+      "top_n": 10,
+      "min_num_enrolled_students": 0,
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Political Science",
+      "excluded_department_code": "17"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_394": {
+    "tool": "report_department_subject_title_53931cccb7",
+    "criteria": {
+      "term_code": "2019FA",
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics",
+      "is_no_course_material": "N"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_396": {
+    "tool": "report_library_department_name_236aebd3ac",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "school_name": "Engineering",
+      "school_name_2": "Science",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_398": {
+    "tool": "report_facility_fclt_building_key_db4122e0df",
+    "criteria": {
+      "building_type": "ACADEMIC",
+      "site": "MIT"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  },
+  "dw_400": {
+    "tool": "report_course_department_name_f56a693f1e",
+    "criteria": {
+      "total_units": 0,
+      "min_value": 1,
+      "is_degree_granting": "Y",
+      "excluded_department_code": "7"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_401": {
+    "tool": "report_academic_year_academic_year_c7f4b25447",
+    "criteria": {
+      "is_regular_term": "Y",
+      "excluded_term_status": "Future",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_405": {
+    "tool": "report_academic_year_academic_year_7de3d279ba",
+    "criteria": {
+      "tip_material_status_key": "RQ",
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_406": {
+    "tool": "report_course_school_name_16b1f7bfb2",
+    "criteria": {
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_407": {
+    "tool": "report_department_school_name_f9f28fd1b1",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "course_level": "G",
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_408": {
+    "tool": "report_library_department_5acb8c1f7d",
+    "criteria": {
+      "library_material_status_key": "U",
+      "offer_dept_name": "Chemistry",
+      "offer_dept_name_2": "Biology",
+      "tip_material_status_key": "RQ",
+      "min_num_enrolled_students": 0
+    },
+    "table_name": [
+      "LIBRARY_RESERVE_MATRL_DETAIL",
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_409": {
+    "tool": "report_department_department_name_73f485a2bd",
+    "criteria": {
+      "department_name": "Mathematics",
+      "min_total_units": 0
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_410": {
+    "tool": "report_course_school_name_b211d12848",
+    "criteria": {
+      "top_n": 10,
+      "is_offered_this_year": "Y",
+      "grade_type": "L",
+      "department_code": "18",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_411": {
+    "tool": "report_department_course_2e7469b706",
+    "criteria": {
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_413": {
+    "tool": "report_facility_building_name_long_f838851698",
+    "criteria": {
+      "top_n": 5,
+      "building_type": "ACADEMIC",
+      "site": "MIT"
+    },
+    "table_name": [
+      "FCLT_BUILDING_HIST",
+      "FCLT_FLOOR",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_414": {
+    "tool": "report_course_sis_admin_department_nam_664fea0aea",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "excluded_sis_admin_department_name": "MECHANICAL ENGINEERING"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_416": {
+    "tool": "report_course_department_code_d8da09ae12",
+    "criteria": {
+      "min_lecture_units": 3,
+      "excluded_department_code": "NIE",
+      "is_degree_granting": "Y",
+      "department_code": "18"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_418": {
+    "tool": "report_library_department_name_ed529971b0",
+    "criteria": {
+      "term_code": "2019FA",
+      "min_value": 5
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_422": {
+    "tool": "report_subject_offer_dept_name_665fbda8ac",
+    "criteria": {
+      "top_n": 10,
+      "offer_dept_name": "Harvard Cross-Enrollment Prog",
+      "excluded_offer_dept_name": "Chemistry"
+    },
+    "table_name": [
+      "SUBJECT_OFFERED",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_423": {
+    "tool": "report_academic_year_academic_year_276c3acd60",
+    "criteria": {
+      "total_units": 0,
+      "is_current_term": "Y",
+      "min_total_units": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_424": {
+    "tool": "report_student_department_name_867d270292",
+    "criteria": {
+      "student_year": "G",
+      "is_degree_granting": "Y",
+      "min_total_units": 0,
+      "excluded_department_code": "5"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_426": {
+    "tool": "report_library_department_name_af5f4482ac",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Chemistry"
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_427": {
+    "tool": "report_subject_offer_dept_name_cff2ebe350",
+    "criteria": {
+      "pattern_term_code": "2012%",
+      "offer_dept_name": "Harvard Cross-Enrollment Prog",
+      "cluster_type_desc": "SWE: School-Wide Electives"
+    },
+    "table_name": [
+      "SUBJECT_OFFERED",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_429": {
+    "tool": "report_facility_building_name_6f3f82f809",
+    "criteria": {
+      "site": "MIT",
+      "building_type": "ACADEMIC",
+      "min_fclt_room_key": 10
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_430": {
+    "tool": "report_academic_year_academic_year_de622b8ef7",
+    "criteria": {
+      "value": 1,
+      "library_material_status_key": "U",
+      "min_total_units": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_RESERVE_MATRL_DETAIL"
+    ]
+  },
+  "dw_431": {
+    "tool": "report_academic_year_academic_year_9e09473415",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_432": {
+    "tool": "report_course_department_full_name_f0ed627909",
+    "criteria": {
+      "min_value": 5,
+      "is_degree_granting": "Y",
+      "department_code": "18"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_433": {
+    "tool": "report_facility_building_type_name_e7a5f2e426",
+    "criteria": {
+      "min_area": 0,
+      "min_num_of_rooms": 0,
+      "building_type": "ACADEMIC",
+      "site": "MIT"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_434": {
+    "tool": "report_academic_year_activity_title_f74e311c6f",
+    "criteria": {
+      "min_lecture_units": 3,
+      "term_code": "2021JA",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "IAP_SUBJECT_DETAIL"
+    ]
+  },
+  "dw_435": {
+    "tool": "report_department_department_code_493bf69baa",
+    "criteria": {
+      "pattern_term_code": "2021%",
+      "excluded_department_code": "5",
+      "excluded_department_name": "Chemistry",
+      "min_subject_offered_summary_key": 5
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_438": {
+    "tool": "report_department_department_name_9335fb7b42",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_name": "Mathematics",
+      "excluded_department_code": "18"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_440": {
+    "tool": "report_academic_year_academic_year_8456b953fe",
+    "criteria": {
+      "term_status_indicator": "P",
+      "min_subject_enrollment_number": 0,
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_441": {
+    "tool": "report_academic_year_department_name_655fdbaeb3",
+    "criteria": {
+      "term_description": "%Summer%",
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_442": {
+    "tool": "report_subject_subject_title_02294e2069",
+    "criteria": {
+      "offer_dept_name": "Harvard Cross-Enrollment Prog",
+      "min_total_units": 0,
+      "excluded_offer_dept_name": "Chemistry"
+    },
+    "table_name": [
+      "SUBJECT_OFFERED",
+      "SUBJECT_SUMMARY",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_444": {
+    "tool": "report_department_department_name_aff106e0ac",
+    "criteria": {
+      "term_code": "2021FA",
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5",
+      "min_subject_id": 0
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_446": {
+    "tool": "report_department_school_name_a4d0b95757",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_school_name": "School of Science"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_447": {
+    "tool": "report_student_subject_code_0d0e3a7b26",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Political Science"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_448": {
+    "tool": "report_department_department_name_3870634d29",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "excluded_department_code": "5"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_452": {
+    "tool": "report_academic_year_department_name_b60d39d35d",
+    "criteria": {
+      "is_current_term": "N",
+      "department_name": "Mathematics",
+      "min_num_enrolled_students": 10
+    },
+    "table_name": [
+      "ACADEMIC_TERMS_ALL",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_454": {
+    "tool": "report_course_department_name_921ba185d5",
+    "criteria": {
+      "total_units": 12,
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "SUBJECT_OFFERED",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_457": {
+    "tool": "report_department_sis_admin_department_nam_0e8189b5d7",
+    "criteria": {
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "sis_admin_department_name": "MECHANICAL ENGINEERING",
+      "department": "2"
+    },
+    "table_name": [
+      "SIS_ADMIN_DEPARTMENT",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_458": {
+    "tool": "report_facility_building_name_long_e8d248b851",
+    "criteria": {
+      "area": 0,
+      "building_type": "ACADEMIC",
+      "excluded_building_name": "ASHDOWN HOUSE",
+      "min_area": 0
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_466": {
+    "tool": "report_material_offer_dept_name_3e74151de2",
+    "criteria": {
+      "offer_dept_name": "Chemistry"
+    },
+    "table_name": [
+      "TIP_DETAIL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_468": {
+    "tool": "report_facility_total_assignable_area_7a9323a11b",
+    "criteria": {
+      "site": "MIT",
+      "min_num_of_rooms": 50,
+      "building_type": "ACADEMIC",
+      "building_name": "Ray and Maria Stata Center",
+      "fclt_building_key": "32"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_469": {
+    "tool": "report_facility_building_name_da6d07c02f",
+    "criteria": {
+      "building_type": "RESIDENT",
+      "site": "MIT",
+      "min_fclt_floor_key": 5
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_ADDRESS",
+      "FCLT_FLOOR"
+    ]
+  },
+  "dw_470": {
+    "tool": "report_department_rows_7bd9ddb104",
+    "criteria": {
+      "course_level": "G",
+      "school_name": "Engineering",
+      "is_degree_granting": "Y",
+      "department_name": "Electrical Eng & Computer Sci"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_472": {
+    "tool": "report_facility_building_name_5dcc2a0003",
+    "criteria": {
+      "top_n": 10,
+      "building_type": "ACADEMIC"
+    },
+    "table_name": [
+      "FCLT_BUILDING_HIST",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_473": {
+    "tool": "report_student_subject_code_85422a45d3",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_474": {
+    "tool": "report_department_department_full_name_6180143623",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics",
+      "min_value": 5
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "STUDENT_DEPARTMENT",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_475": {
+    "tool": "report_academic_year_term_parameter_15ce8968a1",
+    "criteria": {
+      "is_regular_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_476": {
+    "tool": "report_facility_fclt_floor_key_e78e2a6015",
+    "criteria": {
+      "site": "MIT",
+      "fclt_building_key": "32"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_FLOOR",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_478": {
+    "tool": "report_academic_year_academic_year_1db0a7c086",
+    "criteria": {
+      "tip_material_status_key": "RQ",
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "TIP_DETAIL"
+    ]
+  },
+  "dw_479": {
+    "tool": "report_academic_year_offer_dept_name_02e4ad4660",
+    "criteria": {
+      "offer_school_name": "Engineering",
+      "is_current_term": "Y",
+      "excluded_offer_dept_name": "Chemistry",
+      "excluded_offer_dept_name_2": "Biology"
+    },
+    "table_name": [
+      "ACADEMIC_TERM_PARAMETER",
+      "ACADEMIC_TERMS_ALL",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_480": {
+    "tool": "report_academic_year_department_name_24ac624a60",
+    "criteria": {
+      "term_code": "2019FA"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "SUBJECT_SUMMARY"
+    ]
+  },
+  "dw_481": {
+    "tool": "report_department_department_name_7ec661b9cc",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics",
+      "department_code": "18"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_483": {
+    "tool": "report_library_offer_dept_code_17687e61b1",
+    "criteria": {
+      "offer_dept_name": "Mathematics",
+      "offer_dept_code": "18"
+    },
+    "table_name": [
+      "LIBRARY_SUBJECT_OFFERED",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_486": {
+    "tool": "report_academic_year_subject_code_a36eddccc5",
+    "criteria": {
+      "department_name": "Mathematics",
+      "is_offered_this_year": "Y",
+      "grade_type": "L"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_487": {
+    "tool": "report_department_department_code_c968cbda52",
+    "criteria": {
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_488": {
+    "tool": "report_facility_building_use_9afd5a7816",
+    "criteria": {
+      "top_n": 1,
+      "building_type": "ACADEMIC",
+      "site": "MIT",
+      "rn": 1
+    },
+    "table_name": [
+      "FCLT_BUILDING_HIST",
+      "FCLT_ROOMS"
+    ]
+  },
+  "dw_489": {
+    "tool": "report_academic_year_academic_year_74df2ae61e",
+    "criteria": {
+      "is_offered_fall_term": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "ACADEMIC_TERMS",
+      "COURSE_CATALOG_SUBJECT_OFFERED",
+      "LIBRARY_RESERVE_MATRL_DETAIL"
+    ]
+  },
+  "dw_491": {
+    "tool": "report_department_num_unique_subject_codes_65ea4866da",
+    "criteria": {
+      "term_code": "2019FA",
+      "is_degree_granting": "Y",
+      "school_name": "Engineering",
+      "excluded_department_code": "17"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "TIP_SUBJECT_OFFERED"
+    ]
+  },
+  "dw_492": {
+    "tool": "report_department_subject_title_bc237e7e66",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_494": {
+    "tool": "report_department_department_name_0185e5ec11",
+    "criteria": {
+      "min_num_enrolled_students": 10,
+      "department_name": "Mathematics",
+      "is_degree_granting": "Y"
+    },
+    "table_name": [
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT",
+      "SIS_SUBJECT_CODE",
+      "SUBJECT_OFFERED_SUMMARY"
+    ]
+  },
+  "dw_495": {
+    "tool": "report_department_category_title_0b90ac9c5c",
+    "criteria": {
+      "is_degree_granting": "Y",
+      "department_name": "Mathematics"
+    },
+    "table_name": [
+      "CIP",
+      "SIS_COURSE_DESCRIPTION"
+    ]
+  },
+  "dw_496": {
+    "tool": "report_course_school_name_387a583edd",
+    "criteria": {
+      "min_total_units": 0,
+      "department_name": "Physics"
+    },
+    "table_name": [
+      "CIS_COURSE_CATALOG",
+      "SIS_SUBJECT_CODE"
+    ]
+  },
+  "dw_497": {
+    "tool": "report_student_full_name_231f3e7b44",
+    "criteria": {
+      "department_name": "Electrical Eng & Computer Sci",
+      "first_name": "Kevin",
+      "department": "6"
+    },
+    "table_name": [
+      "MIT_STUDENT_DIRECTORY",
+      "SIS_COURSE_DESCRIPTION",
+      "SIS_DEPARTMENT"
+    ]
+  },
+  "dw_499": {
+    "tool": "report_facility_building_type_bca969ca83",
+    "criteria": {
+      "ownership_type": "OWNED",
+      "site": "MIT",
+      "excluded_building_type": "RESIDENT"
+    },
+    "table_name": [
+      "FCLT_BUILDING",
+      "FCLT_BUILDING_HIST"
+    ]
+  }
+}

@@ -7,7 +7,7 @@ ENV TZ=Asia/Seoul \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     MCP_HOST=0.0.0.0 \
-    MCP_PORT=31068
+    MCP_PORT=80
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -25,7 +25,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 
 COPY server.py ./
 COPY column_mcp/ ./column_mcp/
-COPY dataset/db_schema.json dataset/column_descriptions.json ./dataset/
+COPY dataset/db_schema.json dataset/column_descriptions.json dataset/reports.json ./dataset/
 
 EXPOSE 80
 
