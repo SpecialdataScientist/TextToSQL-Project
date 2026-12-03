@@ -1,2 +1,13 @@
+# Keep only the JSON and SQL inputs needed at runtime under experiment/.
+/experiment/**/*.json
+/experiment/**/*.sql
+!/experiment/text_to_sql_api/dataset/db_schema.json
+!/experiment/text_to_sql_base/dataset/db_schema.json
+!/experiment/text_to_sql_db/dataset/db_schema.json
+!/experiment/text_to_sql_mcp/dataset/db_schema.json
+!/experiment/text_to_sql_mcp/dataset/column_descriptions.json
+!/experiment/text_to_sql_mcp/dataset/reports.json
 
-/experiment/text_to_sql_db/tests/results/gold_answer.json
+# Local datasets and evaluation results.
+/dataset/**/*.json
+/evaluation/**/*.json
