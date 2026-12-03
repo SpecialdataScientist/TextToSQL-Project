@@ -1,0 +1,11 @@
+**
+!requirements.txt
+!server.py
+!column_mcp/
+column_mcp/**
+!column_mcp/*.py
+!dataset/
+dataset/**
+!dataset/db_schema.json
+!dataset/column_descriptions.json
+!dataset/reports.json

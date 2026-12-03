@@ -1,0 +1,19 @@
+# Include the project .env; exclude environment variants except the template.
+.env.*
+!.env.example
+
+# Persist indexes in mounted directories instead of image layers.
+embedded_schema/
+embedded_schema_open_ai/
+embedded_triplet/
+embedded_triplet_open_ai/
+rdf_triplet/
+rdf_triplet_open_ai/
+rdf_triplet_open_router/
+
+.git/
+.venv/
+venv/
+**/__pycache__/
+**/*.py[cod]
+.cache/
