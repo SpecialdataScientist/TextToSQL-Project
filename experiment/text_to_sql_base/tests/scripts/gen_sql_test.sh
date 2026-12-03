@@ -1,6 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 
+# Edit these defaults here. Environment variables can override them for a run.
+export DEFAULT_PROVIDER="openrouter"
+export DEFAULT_BASE_URL="http://127.0.0.1:2721"
+export DEFAULT_DATASET="tests/test_doc/random_test.json"
+export DEFAULT_CHECK_RESULTS="0"
+
 exec python3 - "${BASH_SOURCE[0]}" "$@" <<'PY'
 import argparse
 import json
@@ -166,25 +172,32 @@ def write_records(stream, records):
 
 
 def main():
+    default_provider = os.environ["DEFAULT_PROVIDER"]
+    default_base_url = os.environ["DEFAULT_BASE_URL"]
+    default_dataset = os.environ["DEFAULT_DATASET"]
+    default_check_results = os.environ["DEFAULT_CHECK_RESULTS"]
+
     parser = argparse.ArgumentParser(prog=Path(sys.argv[1]).name,
         description="Send evaluation cases to /base/chat and download complete results.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""Environment:
-  BASE_URL       Base server URL (default: http://127.0.0.1:31069)
-  PROVIDER       local, openai, or openrouter (default: local)
-  DATASET        Input JSON path (default: tests/test_doc/random_test.json)
-  CHECK_RESULTS  Compare result rows with expected answers when set to 1
+        epilog=f"""Environment:
+  BASE_URL       Base server URL (default: {default_base_url})
+  PROVIDER       local, openai, or openrouter (default: {default_provider})
+  DATASET        Input JSON path (default: {default_dataset})
+  CHECK_RESULTS  Compare result rows with expected answers when set to 1 (default: {default_check_results})
 Omit table_name in a case to use the full table scope.
 Output: tests/results/base_gen_sql_test.json""",
     )
     parser.parse_args(sys.argv[2:])
     if not shutil.which("curl"):
         parser.error("필요한 명령어를 찾을 수 없습니다: curl")
-    dataset = Path(os.environ.get("DATASET") or TESTS_DIR / "test_doc/random_test.json")
-    provider = os.environ.get("PROVIDER") or "local"
+    dataset_override = os.environ.get("DATASET")
+    dataset = Path(dataset_override) if dataset_override else TESTS_DIR.parent / default_dataset
+    provider = os.environ.get("PROVIDER") or default_provider
     if provider not in {"local", "openai", "openrouter"}:
         parser.error(f"지원하지 않는 PROVIDER입니다: {provider}")
-    base_url = (os.environ.get("BASE_URL") or "http://127.0.0.1:31069").rstrip("/")
+    base_url = (os.environ.get("BASE_URL") or default_base_url).rstrip("/")
+    check_results = os.environ.get("CHECK_RESULTS") or default_check_results
     try:
         parts = urlsplit(base_url)
         if parts.scheme not in {"http", "https"} or not parts.hostname or parts.query or parts.fragment:
@@ -214,7 +227,7 @@ Output: tests/results/base_gen_sql_test.json""",
 
         failures = sum(record["status"] == "error" for record in records)
         print(f"{len(records)}문항 처리 완료 (오류 {failures}건)\n결과 저장: {OUTPUT}", flush=True)
-        if failures or os.environ.get("CHECK_RESULTS") != "1":
+        if failures or check_results != "1":
             return int(bool(failures))
 
         dataset_snapshot = work_dir / "dataset.json"
