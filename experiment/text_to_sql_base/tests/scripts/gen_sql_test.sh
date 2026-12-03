@@ -51,11 +51,12 @@ def load_cases(dataset_text):
             for key in ("id", "db", "query")
         ):
             raise ValueError(f"{index}번 문항에는 id, db, query가 필요합니다.")
-        tables = case.get("table_name")
-        if not isinstance(tables, list) or not tables or any(
-            not isinstance(table, str) or not table.strip() for table in tables
-        ):
-            raise ValueError(f"{case['id']}: table_name은 비어 있지 않은 테이블명 배열이어야 합니다.")
+        if "table_name" in case:
+            tables = case["table_name"]
+            if not isinstance(tables, list) or not tables or any(
+                not isinstance(table, str) or not table.strip() for table in tables
+            ):
+                raise ValueError(f"{case['id']}: table_name은 비어 있지 않은 테이블명 배열이어야 합니다.")
         if not valid_rows(case.get("answer")):
             raise ValueError(f"{case['id']}: answer는 조회 결과 행 배열이어야 합니다.")
         if case["id"] in ids:
@@ -138,12 +139,13 @@ def download_rows(url, pending, destination, expected_count, width):
 
 
 def run_case(case, provider, base_url, work_dir, artifact):
-    payload = json.dumps({"query": case["query"], "table_name": case["table_name"], "provider": provider})
+    scope = {"table_name": case["table_name"]} if "table_name" in case else {}
+    payload = json.dumps({"query": case["query"], **scope, "provider": provider})
     response_path = work_dir / "response.json"
     response_path.unlink(missing_ok=True)
     status, elapsed, exit_code = request(f"{base_url}/base/chat", response_path, payload)
-    record = {key: case[key] for key in ("id", "db", "query", "table_name")}
-    record.update(gold_answer=case["answer"], http_status=status, elapsed_time=elapsed)
+    record = {key: case[key] for key in ("id", "db", "query")}
+    record.update(scope, gold_answer=case["answer"], http_status=status, elapsed_time=elapsed)
     try:
         if exit_code:
             raise ValueError(f"요청 전송 실패 (curl 종료 코드 {exit_code})")
@@ -172,6 +174,7 @@ def main():
   PROVIDER       local, openai, or openrouter (default: local)
   DATASET        Input JSON path (default: tests/test_doc/random_test.json)
   CHECK_RESULTS  Compare result rows with expected answers when set to 1
+Omit table_name in a case to use the full table scope.
 Output: tests/results/base_gen_sql_test.json""",
     )
     parser.parse_args(sys.argv[2:])

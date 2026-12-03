@@ -9,6 +9,7 @@ usage() {
   printf '  DATASET   small, full, or an input JSON path (default: small)\n'
   printf '  TABLE_SCOPE_FILE  Explicit case-to-table scope manifest (optional)\n'
   printf '  CHECK_RESULTS     Compare complete rows with the input answers when set to 1\n'
+  printf '  Omit table_name in a case to use the full table scope when TABLE_SCOPE_FILE is unset.\n'
   printf '  Saves input answers as gold_answer in tests/results/mcp_based_gen_sql_test.json.\n'
   printf '  Updates the result file after each completed case.\n'
   printf '  Saves the POST round-trip time in seconds as elapsed_time.\n'
@@ -92,20 +93,21 @@ if [[ -z "${TABLE_SCOPE_FILE:-}" ]]; then
 fi
 if ! jq -ces --slurpfile scope "$scope_file" --arg explicit "${TABLE_SCOPE_FILE:-}" '
   def nonblank: type == "string" and test("[^[:space:]]");
+  def valid_tables: type == "array" and all(.[]; nonblank);
   def valid_case:
     type == "object" and (.id | nonblank) and (.db | nonblank) and (.query | nonblank)
-    and (.table_name | type == "array" and all(.[]; nonblank));
+    and ((has("table_name") | not) or (.table_name | valid_tables));
   if length == 1 and (.[0] | type == "array" and length > 0 and all(.[]; valid_case)) then
     .[0][]
-    | if has("answer") then {id, db, query, table_name}
+    | if has("answer") then {id, db, query} + (if has("table_name") then {table_name} else {} end)
       else error("입력 문항 \(.id)에 answer 키가 없습니다.") end
     | if $explicit == "" then . else
         ($scope[0][.id] | if type == "object" then .table_name else . end) as $tables
-        | if ($tables | type == "array" and all(.[]; nonblank)) then .table_name = $tables
+        | if ($tables | valid_tables) then .table_name = $tables
           else error("명시한 범위 파일에 문항 테이블 목록이 없습니다.") end
       end
   else
-    error("평가 데이터는 id, db, query 및 table_name을 가진 문항 배열이어야 합니다.")
+    error("평가 데이터는 id, db, query를 가진 문항 배열이어야 하며 table_name을 지정하는 경우 테이블명 배열이어야 합니다.")
   end
 ' "$dataset_file" > "$work_dir/cases.jsonl"; then
   printf '평가 데이터 검증 실패: %s\n' "$input_file" >&2
@@ -124,7 +126,9 @@ printf 'POST %s (%s, %d문항)\n' "$endpoint" "$provider" "${#cases[@]}"
 for item in "${cases[@]}"; do
   index=$((index + 1))
   id=$(jq -r '.id' <<< "$item")
-  request=$(jq -c --arg provider "$provider" '{query, table_name, provider: $provider}' <<< "$item")
+  request=$(jq -c --arg provider "$provider" '
+    with_entries(select(.key == "query" or .key == "table_name")) + {provider: $provider}
+  ' <<< "$item")
   : > "$response_file"
 
   transport_error=''
